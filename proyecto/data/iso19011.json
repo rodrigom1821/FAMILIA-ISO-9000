@@ -1,0 +1,285 @@
+{
+  "norma": {
+    "id": "19011",
+    "nombre": "ISO 19011:2018",
+    "desc": "Directrices para la auditoría de sistemas de gestión"
+  },
+  "keywords": [
+    "Principios de auditoría",
+    "Programa de auditoría",
+    "Plan de auditoría",
+    "Evidencia de auditoría",
+    "Muestreo",
+    "Hallazgos",
+    "Informe de auditoría",
+    "Competencia del auditor",
+    "Auditoría remota"
+  ],
+  "fichas": [
+    {
+      "id": "19011-4",
+      "n": "19011",
+      "num": "Cláusula 4",
+      "t": "Principios de auditoría",
+      "o": "Asegurar auditorías confiables mediante 7 principios: integridad, presentación imparcial, debido cuidado profesional, confidencialidad, independencia, enfoque basado en evidencia y en riesgos.",
+      "e": [
+        "Declaraciones de independencia / conflicto de interés",
+        "Acuerdos de confidencialidad firmados",
+        "Papeles de trabajo que soportan cada conclusión"
+      ],
+      "p": "Revisión de papeles de trabajo: cada conclusión debe estar soportada por evidencia verificable; confirmar declaraciones de independencia.",
+      "r": "Conclusiones sesgadas o sin sustento; pérdida de credibilidad del proceso de auditoría.",
+      "k": [
+        "Principios de auditoría"
+      ],
+      "s": "integridad imparcialidad independencia confidencialidad ética debido cuidado profesional"
+    },
+    {
+      "id": "19011-5.2",
+      "n": "19011",
+      "num": "5.2",
+      "t": "Establecimiento de los objetivos del programa de auditoría",
+      "o": "Garantizar que el programa tiene objetivos alineados con la dirección estratégica, los riesgos y los requisitos del sistema de gestión.",
+      "e": [
+        "Objetivos del programa documentados",
+        "Aprobación de la alta dirección",
+        "Relación con riesgos y resultados previos"
+      ],
+      "p": "Inspección documental y entrevista al responsable de gestionar el programa.",
+      "r": "Auditorías sin propósito definido que no agregan valor.",
+      "k": [
+        "Programa de auditoría"
+      ],
+      "s": "objetivos programa"
+    },
+    {
+      "id": "19011-5.3",
+      "n": "19011",
+      "num": "5.3",
+      "t": "Riesgos y oportunidades del programa de auditoría",
+      "o": "Asegurar que se evalúan los riesgos que afectan al programa: planificación, recursos, selección del equipo, comunicación y disponibilidad del auditado.",
+      "e": [
+        "Análisis de riesgos del programa",
+        "Acciones para recursos insuficientes o conflictos de agenda",
+        "Registro de reprogramaciones"
+      ],
+      "p": "Comparar el análisis de riesgos con incidencias reales del programa (cancelaciones, auditorías incompletas).",
+      "r": "Programa incumplido por falta de recursos o auditores no competentes.",
+      "k": [
+        "Programa de auditoría",
+        "Riesgos y oportunidades"
+      ],
+      "s": "riesgos del programa"
+    },
+    {
+      "id": "19011-5.4",
+      "n": "19011",
+      "num": "5.4 / 5.5",
+      "t": "Establecimiento e implementación del programa de auditoría",
+      "o": "Definir extensión, recursos y, para cada auditoría, objetivos, alcance, criterios, métodos y equipo auditor.",
+      "e": [
+        "Programa con frecuencia por proceso según importancia y resultados previos",
+        "Asignación de auditor líder y equipo",
+        "Registros del programa (5.5.7)"
+      ],
+      "p": "Verificar que la frecuencia de auditoría de procesos críticos responde a su riesgo y a hallazgos anteriores.",
+      "r": "Procesos críticos sin auditar dentro del ciclo de certificación.",
+      "k": [
+        "Programa de auditoría",
+        "Plan de auditoría"
+      ],
+      "s": "alcance criterios métodos auditor líder frecuencia"
+    },
+    {
+      "id": "19011-5.6",
+      "n": "19011",
+      "num": "5.6 / 5.7",
+      "t": "Seguimiento, revisión y mejora del programa de auditoría",
+      "o": "Asegurar que se mide el cumplimiento y la eficacia del programa y que se mejora con base en los resultados.",
+      "e": [
+        "Indicadores del programa (cumplimiento, eficacia)",
+        "Retroalimentación del auditado",
+        "Evaluación de desempeño de auditores",
+        "Informe de revisión del programa"
+      ],
+      "p": "Revisión analítica del cumplimiento del programa y verificación de las acciones de mejora derivadas.",
+      "r": "Programa que no evoluciona; repetición de errores de auditoría.",
+      "k": [
+        "Programa de auditoría",
+        "Mejora continua"
+      ],
+      "s": "seguimiento programa revisión"
+    },
+    {
+      "id": "19011-6.3",
+      "n": "19011",
+      "num": "6.2 / 6.3",
+      "t": "Inicio y preparación de la auditoría (plan de auditoría)",
+      "o": "Asegurar contacto inicial, viabilidad, revisión de información documentada y un plan con objetivos, alcance, criterios, agenda y roles.",
+      "e": [
+        "Comunicación inicial con el auditado",
+        "Revisión previa de información documentada",
+        "Plan de auditoría aprobado y comunicado",
+        "Listas de verificación"
+      ],
+      "p": "Inspeccionar el plan: debe incluir objetivos, alcance, criterios, métodos, fechas, lugares y roles, y haberse comunicado al auditado.",
+      "r": "Auditoría desorganizada con cobertura incompleta del alcance.",
+      "k": [
+        "Plan de auditoría"
+      ],
+      "s": "plan agenda lista de verificación checklist preparación viabilidad"
+    },
+    {
+      "id": "19011-6.4.3",
+      "n": "19011",
+      "num": "6.4.3 / 6.4.10",
+      "t": "Reunión de apertura y reunión de cierre",
+      "o": "Confirmar acuerdos del plan al inicio y presentar hallazgos y conclusiones al cierre de forma comprendida y reconocida por el auditado.",
+      "e": [
+        "Actas y listas de asistencia de apertura y cierre",
+        "Presentación de hallazgos",
+        "Registro de opiniones divergentes"
+      ],
+      "p": "Revisión de actas (u observación directa): confirmar que se presentaron hallazgos y que las divergencias se resolvieron o registraron.",
+      "r": "Hallazgos impugnados por falta de acuerdo; conflictos con el auditado.",
+      "k": [
+        "Plan de auditoría",
+        "Hallazgos"
+      ],
+      "s": "reunión de apertura reunión de cierre"
+    },
+    {
+      "id": "19011-6.4.7",
+      "n": "19011",
+      "num": "6.4.7 / A.5 / A.17",
+      "t": "Recopilación y verificación de la información",
+      "o": "Obtener evidencia objetiva, pertinente y verificable mediante entrevistas, observación y revisión documental.",
+      "e": [
+        "Papeles de trabajo con fuente, fecha y referencia",
+        "Notas de entrevistas",
+        "Copias o capturas de registros revisados"
+      ],
+      "p": "Aplicar entrevista, observación, revisión documental y re-ejecución; validar la evidencia por triangulación de fuentes.",
+      "r": "Evidencia no verificable que invalida las conclusiones de la auditoría.",
+      "k": [
+        "Evidencia de auditoría"
+      ],
+      "s": "evidencia objetiva entrevista observación papeles de trabajo triangulación técnicas"
+    },
+    {
+      "id": "19011-A.6",
+      "n": "19011",
+      "num": "Anexo A.6",
+      "t": "Muestreo",
+      "o": "Seleccionar una muestra representativa (por juicio o estadística) cuando no es práctico examinar toda la población.",
+      "e": [
+        "Definición de población y criterios de selección",
+        "Tamaño de muestra y método justificado",
+        "Registro de elementos seleccionados"
+      ],
+      "p": "Re-ejecutar la selección: verificar representatividad de la muestra y que el riesgo de muestreo se declara en el informe.",
+      "r": "Conclusiones no extrapolables; errores sistémicos no detectados.",
+      "k": [
+        "Muestreo",
+        "Evidencia de auditoría"
+      ],
+      "s": "muestra estadístico por juicio población riesgo de muestreo"
+    },
+    {
+      "id": "19011-6.4.8",
+      "n": "19011",
+      "num": "6.4.8 / A.18",
+      "t": "Generación de hallazgos de auditoría",
+      "o": "Evaluar la evidencia frente a los criterios para clasificar conformidades, no conformidades y oportunidades de mejora.",
+      "e": [
+        "Hallazgo con criterio, evidencia y declaración del incumplimiento",
+        "Clasificación (mayor / menor / OM)",
+        "Aceptación del auditado"
+      ],
+      "p": "Revisión de calidad: cada no conformidad debe citar el numeral, la evidencia objetiva y el requisito incumplido.",
+      "r": "Hallazgos ambiguos que no permiten una acción correctiva eficaz.",
+      "k": [
+        "Hallazgos",
+        "No conformidad"
+      ],
+      "s": "no conformidad mayor menor oportunidad de mejora om redacción"
+    },
+    {
+      "id": "19011-6.5",
+      "n": "19011",
+      "num": "6.4.9 / 6.5",
+      "t": "Conclusiones e informe de auditoría",
+      "o": "Asegurar un informe completo, preciso y oportuno que comunique hallazgos, conclusiones y grado de cumplimiento de los criterios.",
+      "e": [
+        "Informe con objetivos, alcance, criterios, equipo, fechas, hallazgos y conclusiones",
+        "Aprobación y lista de distribución",
+        "Controles de confidencialidad"
+      ],
+      "p": "Inspeccionar el informe frente al contenido mínimo de 6.5.1; verificar distribución oportuna y confidencial.",
+      "r": "Dirección mal informada; uso indebido de información confidencial.",
+      "k": [
+        "Informe de auditoría",
+        "Hallazgos"
+      ],
+      "s": "informe conclusiones reporte"
+    },
+    {
+      "id": "19011-6.7",
+      "n": "19011",
+      "num": "6.6 / 6.7",
+      "t": "Finalización y seguimiento de la auditoría",
+      "o": "Asegurar que las correcciones y acciones correctivas acordadas se implementan y se verifica su eficacia.",
+      "e": [
+        "Plan de acción del auditado con plazos",
+        "Evidencia de verificación de eficacia",
+        "Registro de cierre de hallazgos"
+      ],
+      "p": "Verificación de seguimiento (follow-up) en sitio o documental de las acciones; comprobar que eliminaron la causa.",
+      "r": "Hallazgos que permanecen abiertos o reaparecen en la siguiente auditoría.",
+      "k": [
+        "Acción correctiva",
+        "Hallazgos"
+      ],
+      "s": "seguimiento follow up cierre"
+    },
+    {
+      "id": "19011-7",
+      "n": "19011",
+      "num": "Cláusula 7",
+      "t": "Competencia y evaluación de los auditores",
+      "o": "Asegurar auditores con comportamiento personal, conocimientos (norma, sector, técnicas) y habilidades adecuados, evaluados periódicamente.",
+      "e": [
+        "Criterios de competencia definidos",
+        "Registros de formación y experiencia en auditoría",
+        "Evaluaciones de desempeño de auditores",
+        "Plan de desarrollo profesional"
+      ],
+      "p": "Comparar el perfil de los auditores asignados contra los criterios definidos y las evidencias de evaluación.",
+      "r": "Auditorías superficiales por auditores sin conocimiento técnico del proceso.",
+      "k": [
+        "Competencia del auditor",
+        "Competencia"
+      ],
+      "s": "auditor líder perfil del auditor evaluación de auditores comportamiento"
+    },
+    {
+      "id": "19011-A.16",
+      "n": "19011",
+      "num": "Anexo A.16 / A.1",
+      "t": "Auditoría de actividades y ubicaciones virtuales (remota)",
+      "o": "Asegurar que las auditorías remotas con TIC son viables, seguras y producen evidencia auténtica y confiable.",
+      "e": [
+        "Evaluación de viabilidad y riesgos de TIC",
+        "Acuerdo sobre herramientas, seguridad y confidencialidad",
+        "Autorización de grabaciones / capturas",
+        "Plan de contingencia de conectividad"
+      ],
+      "p": "Verificar que se evaluaron riesgos de TIC (conectividad, autenticidad de la evidencia) y que se acordó con el auditado antes de iniciar.",
+      "r": "Evidencia manipulada o incompleta; fuga de información por canales inseguros.",
+      "k": [
+        "Auditoría remota"
+      ],
+      "s": "virtual remota videoconferencia tic teams zoom en línea"
+    }
+  ]
+}

@@ -1,0 +1,626 @@
+{
+  "norma": {
+    "id": "9001",
+    "nombre": "ISO 9001:2015",
+    "desc": "Sistemas de gestión de la calidad — Requisitos"
+  },
+  "keywords": [
+    "Contexto",
+    "Partes interesadas",
+    "Alcance del SGC",
+    "Enfoque a procesos",
+    "Liderazgo",
+    "Política de calidad",
+    "Roles y responsabilidades",
+    "Riesgos y oportunidades",
+    "Objetivos de calidad",
+    "Planificación de cambios",
+    "Infraestructura",
+    "Equipos de medición",
+    "Conocimiento organizacional",
+    "Competencia",
+    "Toma de conciencia",
+    "Comunicación",
+    "Información documentada",
+    "Requisitos del cliente",
+    "Diseño y desarrollo",
+    "Proveedores externos",
+    "Control de la producción",
+    "Trazabilidad",
+    "Propiedad del cliente",
+    "Liberación",
+    "Salidas no conformes",
+    "Satisfacción del cliente",
+    "Indicadores",
+    "Auditoría interna",
+    "Revisión por la dirección",
+    "No conformidad",
+    "Acción correctiva",
+    "Mejora continua"
+  ],
+  "fichas": [
+    {
+      "id": "9001-4.1",
+      "n": "9001",
+      "num": "4.1",
+      "t": "Comprensión de la organización y de su contexto",
+      "o": "Asegurar que se identifican y revisan las cuestiones internas y externas que afectan la capacidad del SGC para lograr sus resultados previstos.",
+      "e": [
+        "Análisis DOFA / PESTEL vigente y fechado",
+        "Actas de revisión periódica del contexto",
+        "Cuestiones de cambio climático evaluadas (Enmienda 1:2024)"
+      ],
+      "p": "Indagación con la alta dirección + inspección documental; rastrear que las cuestiones identificadas se reflejen en la matriz de riesgos (6.1) y en los objetivos (6.2).",
+      "r": "SGC desalineado de la realidad del negocio; riesgos estratégicos sin identificar ni tratar.",
+      "k": [
+        "Contexto",
+        "Riesgos y oportunidades"
+      ],
+      "s": "dofa foda pestel entorno estrategia cuestiones internas externas clima"
+    },
+    {
+      "id": "9001-4.2",
+      "n": "9001",
+      "num": "4.2",
+      "t": "Necesidades y expectativas de las partes interesadas",
+      "o": "Garantizar que se conocen y actualizan los requisitos pertinentes de clientes, reguladores, empleados, proveedores y accionistas.",
+      "e": [
+        "Matriz de partes interesadas con requisitos pertinentes",
+        "Normograma (requisitos legales y reglamentarios)",
+        "Evidencia de actualización periódica"
+      ],
+      "p": "Inspección de la matriz y muestreo de 2–3 requisitos para rastrearlos hasta el proceso o control que los atiende.",
+      "r": "Incumplimiento de requisitos legales o contractuales; sanciones y pérdida de contratos.",
+      "k": [
+        "Partes interesadas",
+        "Contexto"
+      ],
+      "s": "stakeholders grupos de interés normograma requisitos legales"
+    },
+    {
+      "id": "9001-4.3",
+      "n": "9001",
+      "num": "4.3",
+      "t": "Determinación del alcance del SGC",
+      "o": "Asegurar que el alcance declarado (productos, servicios, sedes) es real y que toda exclusión de requisitos está justificada.",
+      "e": [
+        "Documento de alcance aprobado",
+        "Justificación de requisitos no aplicables",
+        "Certificado consistente con el alcance documentado"
+      ],
+      "p": "Comparar el alcance documentado contra la operación observada (sedes, servicios, procesos tercerizados).",
+      "r": "Exclusiones injustificadas que dejan procesos críticos fuera del control del SGC.",
+      "k": [
+        "Alcance del SGC"
+      ],
+      "s": "exclusiones no aplicable sedes límites"
+    },
+    {
+      "id": "9001-4.4",
+      "n": "9001",
+      "num": "4.4",
+      "t": "Sistema de gestión de la calidad y sus procesos",
+      "o": "Asegurar que los procesos del SGC están definidos con entradas, salidas, secuencia, responsables, indicadores y riesgos.",
+      "e": [
+        "Mapa de procesos",
+        "Caracterizaciones de proceso (SIPOC)",
+        "Indicadores y responsables por proceso"
+      ],
+      "p": "Recorrido (walkthrough) de un proceso de punta a punta comparando la caracterización documentada con la práctica real.",
+      "r": "Procesos sin dueño ni control; fallas en las interfaces entre áreas.",
+      "k": [
+        "Enfoque a procesos"
+      ],
+      "s": "mapa de procesos caracterización sipoc interacción phva"
+    },
+    {
+      "id": "9001-5.1",
+      "n": "9001",
+      "num": "5.1",
+      "t": "Liderazgo y compromiso (incluye 5.1.2 Enfoque al cliente)",
+      "o": "Verificar que la alta dirección asume la rendición de cuentas del SGC, asigna recursos y mantiene el foco en el cliente.",
+      "e": [
+        "Actas de comité con participación de la alta dirección",
+        "Presupuesto / recursos aprobados para el SGC",
+        "Comunicados de la dirección sobre calidad"
+      ],
+      "p": "Entrevista a la alta dirección (ISO 19011 A.9) y verificación de decisiones registradas sobre el SGC.",
+      "r": "SGC \"de papel\" sin respaldo ni recursos; pérdida de foco en el cliente.",
+      "k": [
+        "Liderazgo",
+        "Satisfacción del cliente"
+      ],
+      "s": "alta dirección gerencia compromiso enfoque al cliente rendición de cuentas"
+    },
+    {
+      "id": "9001-5.2",
+      "n": "9001",
+      "num": "5.2",
+      "t": "Política de la calidad",
+      "o": "Asegurar una política apropiada al propósito de la organización, comunicada, entendida y que sirva de marco para los objetivos.",
+      "e": [
+        "Política aprobada, fechada y versionada",
+        "Evidencia de difusión (intranet, inducción, carteleras)",
+        "Disponibilidad para partes interesadas"
+      ],
+      "p": "Inspección documental + indagación a personal operativo sobre cómo su trabajo contribuye a la política.",
+      "r": "Política genérica que nadie comprende; objetivos de calidad sin marco de referencia.",
+      "k": [
+        "Política de calidad",
+        "Toma de conciencia"
+      ],
+      "s": "politica directriz compromiso"
+    },
+    {
+      "id": "9001-5.3",
+      "n": "9001",
+      "num": "5.3",
+      "t": "Roles, responsabilidades y autoridades",
+      "o": "Garantizar que las responsabilidades y autoridades del SGC están asignadas, comunicadas y entendidas.",
+      "e": [
+        "Organigrama vigente",
+        "Manual de funciones / perfiles de cargo",
+        "Designación formal del responsable del SGC",
+        "Matriz RACI"
+      ],
+      "p": "Indagación cruzada: preguntar a responsables de proceso por sus autoridades y contrastar con lo documentado.",
+      "r": "Vacíos de responsabilidad; nadie informa el desempeño del SGC a la dirección.",
+      "k": [
+        "Roles y responsabilidades"
+      ],
+      "s": "organigrama raci funciones cargos autoridad"
+    },
+    {
+      "id": "9001-6.1",
+      "n": "9001",
+      "num": "6.1",
+      "t": "Acciones para abordar riesgos y oportunidades",
+      "o": "Asegurar que se identifican, valoran y tratan los riesgos y oportunidades del SGC y que se evalúa la eficacia de las acciones.",
+      "e": [
+        "Matriz de riesgos y oportunidades con valoración",
+        "Planes de tratamiento con responsable y fecha",
+        "Evaluación de eficacia de las acciones"
+      ],
+      "p": "Seleccionar una muestra de riesgos altos; re-ejecutar la valoración y verificar ejecución y eficacia de los controles.",
+      "r": "Materialización de riesgos previsibles; oportunidades de mejora no aprovechadas.",
+      "k": [
+        "Riesgos y oportunidades"
+      ],
+      "s": "pensamiento basado en riesgos matriz de riesgos probabilidad impacto tratamiento"
+    },
+    {
+      "id": "9001-6.2",
+      "n": "9001",
+      "num": "6.2",
+      "t": "Objetivos de la calidad y planificación para lograrlos",
+      "o": "Garantizar objetivos medibles, coherentes con la política, con qué se hará, recursos, responsable, plazo y forma de evaluación.",
+      "e": [
+        "Objetivos con meta, responsable y plazo",
+        "Fichas técnicas de indicadores",
+        "Reportes de seguimiento periódico"
+      ],
+      "p": "Re-ejecución: recalcular un indicador desde los datos fuente y compararlo con el valor reportado.",
+      "r": "Metas no medibles o datos manipulados que llevan a decisiones erróneas.",
+      "k": [
+        "Objetivos de calidad",
+        "Indicadores"
+      ],
+      "s": "metas kpi smart medibles"
+    },
+    {
+      "id": "9001-6.3",
+      "n": "9001",
+      "num": "6.3",
+      "t": "Planificación de los cambios",
+      "o": "Asegurar que los cambios al SGC se planifican considerando propósito, consecuencias, integridad del sistema, recursos y responsables.",
+      "e": [
+        "Procedimiento de gestión del cambio",
+        "Solicitudes de cambio con análisis de impacto",
+        "Aprobaciones previas a la ejecución"
+      ],
+      "p": "Muestrear cambios recientes (reestructuración, nuevo sistema, nuevo proceso) y verificar que fueron planificados antes de ejecutarse.",
+      "r": "Cambios no controlados que degradan la integridad del SGC o interrumpen el servicio.",
+      "k": [
+        "Planificación de cambios"
+      ],
+      "s": "gestión del cambio impacto"
+    },
+    {
+      "id": "9001-7.1.3",
+      "n": "9001",
+      "num": "7.1.3",
+      "t": "Infraestructura",
+      "o": "Asegurar que edificios, equipos, software y TIC necesarios para la conformidad del producto/servicio se proveen y mantienen.",
+      "e": [
+        "Inventario de activos (incluye hardware y software)",
+        "Plan y registros de mantenimiento preventivo",
+        "Contratos de soporte y garantías"
+      ],
+      "p": "Observación de instalaciones y cotejo de una muestra de activos contra inventario y bitácoras de mantenimiento.",
+      "r": "Fallas de equipos o plataformas TI que impiden cumplir los requisitos del cliente.",
+      "k": [
+        "Infraestructura"
+      ],
+      "s": "activos equipos hardware mantenimiento preventivo tic servidores"
+    },
+    {
+      "id": "9001-7.1.5",
+      "n": "9001",
+      "num": "7.1.5",
+      "t": "Recursos de seguimiento y medición",
+      "o": "Garantizar resultados de medición válidos mediante equipos calibrados o verificados, identificados y protegidos.",
+      "e": [
+        "Listado maestro de equipos de medición",
+        "Certificados de calibración con trazabilidad metrológica",
+        "Etiquetas de estado de calibración",
+        "Análisis de equipos fuera de tolerancia"
+      ],
+      "p": "Inspección física de equipos en uso: identificación, vigencia de calibración y validez de resultados previos si se halló desviación.",
+      "r": "Mediciones erróneas que permiten liberar producto no conforme.",
+      "k": [
+        "Equipos de medición"
+      ],
+      "s": "calibración metrología verificación instrumentos patrones"
+    },
+    {
+      "id": "9001-7.1.6",
+      "n": "9001",
+      "num": "7.1.6",
+      "t": "Conocimientos de la organización",
+      "o": "Asegurar que el conocimiento necesario para operar los procesos se determina, conserva y está disponible.",
+      "e": [
+        "Repositorio de lecciones aprendidas",
+        "Bases de conocimiento / wikis",
+        "Planes de transferencia ante rotación de personal clave"
+      ],
+      "p": "Indagación sobre cómo se conserva el conocimiento ante la salida de personal + inspección de la base de conocimiento.",
+      "r": "Pérdida de know-how crítico por rotación o retiro de personal clave.",
+      "k": [
+        "Conocimiento organizacional"
+      ],
+      "s": "lecciones aprendidas know how gestión del conocimiento wiki"
+    },
+    {
+      "id": "9001-7.2",
+      "n": "9001",
+      "num": "7.2 / 7.3",
+      "t": "Competencia y toma de conciencia",
+      "o": "Asegurar que el personal es competente (educación, formación, experiencia) y consciente de su contribución al SGC.",
+      "e": [
+        "Perfiles de cargo con requisitos de competencia",
+        "Hojas de vida y certificados",
+        "Plan de formación y evaluación de su eficacia",
+        "Registros de inducción"
+      ],
+      "p": "Muestrear personal de procesos críticos y comparar su formación/experiencia con el perfil; entrevistar sobre política y objetivos.",
+      "r": "Errores operativos y no conformidades por personal no calificado o desinformado.",
+      "k": [
+        "Competencia",
+        "Toma de conciencia"
+      ],
+      "s": "capacitación formación entrenamiento perfil inducción concienciación"
+    },
+    {
+      "id": "9001-7.4",
+      "n": "9001",
+      "num": "7.4",
+      "t": "Comunicación",
+      "o": "Garantizar comunicaciones internas y externas definidas: qué, cuándo, a quién, cómo y quién comunica.",
+      "e": [
+        "Matriz de comunicaciones",
+        "Registros de comunicaciones internas y externas",
+        "Canales formales con clientes"
+      ],
+      "p": "Inspección de la matriz y verificación de muestras de comunicaciones emitidas; entrevistas al personal.",
+      "r": "Información crítica que no llega a tiempo; malentendidos con clientes y partes interesadas.",
+      "k": [
+        "Comunicación"
+      ],
+      "s": "matriz de comunicaciones canales"
+    },
+    {
+      "id": "9001-7.5",
+      "n": "9001",
+      "num": "7.5",
+      "t": "Información documentada",
+      "o": "Asegurar que documentos y registros se crean, aprueban, actualizan, protegen, conservan y están disponibles donde se necesitan.",
+      "e": [
+        "Listado maestro de documentos y registros",
+        "Control de versiones y aprobaciones",
+        "Tabla de retención documental",
+        "Copias de seguridad y permisos de acceso"
+      ],
+      "p": "Comparar documentos en puestos de trabajo vs. listado maestro (versión vigente); verificar backup y prueba de restauración.",
+      "r": "Uso de documentos obsoletos; pérdida, alteración o acceso no autorizado a registros.",
+      "k": [
+        "Información documentada",
+        "Control de versiones"
+      ],
+      "s": "control de documentos registros listado maestro retención backup copias de seguridad procedimientos manual"
+    },
+    {
+      "id": "9001-8.2",
+      "n": "9001",
+      "num": "8.2",
+      "t": "Requisitos para los productos y servicios",
+      "o": "Garantizar que los requisitos del cliente se determinan y revisan antes de comprometerse a suministrar el producto o servicio.",
+      "e": [
+        "Contratos / órdenes con evidencia de revisión previa",
+        "Registro de revisión de requisitos y capacidad",
+        "Cambios contractuales comunicados a las áreas"
+      ],
+      "p": "Muestrear pedidos y verificar la revisión previa a la aceptación y la confirmación de capacidad de cumplimiento.",
+      "r": "Compromisos que la organización no puede cumplir; reclamos, penalidades y pérdida de clientes.",
+      "k": [
+        "Requisitos del cliente"
+      ],
+      "s": "contrato pedido orden revisión de requisitos cotización"
+    },
+    {
+      "id": "9001-8.3",
+      "n": "9001",
+      "num": "8.3",
+      "t": "Diseño y desarrollo de los productos y servicios",
+      "o": "Asegurar un proceso de diseño controlado: planificación, entradas, controles (revisión, verificación, validación), salidas y cambios.",
+      "e": [
+        "Plan de diseño con etapas y responsables",
+        "Entradas de diseño documentadas",
+        "Registros de revisión, verificación y validación",
+        "Control de cambios de diseño"
+      ],
+      "p": "Rastreo de un proyecto: entradas → salidas → verificación → validación; confirmar aprobaciones en cada etapa.",
+      "r": "Productos que no cumplen requisitos o el uso previsto; reprocesos costosos.",
+      "k": [
+        "Diseño y desarrollo",
+        "Verificación y validación"
+      ],
+      "s": "diseño proyecto entradas salidas"
+    },
+    {
+      "id": "9001-8.4",
+      "n": "9001",
+      "num": "8.4",
+      "t": "Control de procesos, productos y servicios suministrados externamente",
+      "o": "Garantizar que lo provisto por proveedores externos (incluye outsourcing y nube) cumple requisitos mediante selección, evaluación y seguimiento.",
+      "e": [
+        "Criterios de selección, evaluación y reevaluación",
+        "Lista de proveedores aprobados",
+        "Acuerdos de nivel de servicio (SLA)",
+        "Registros de inspección en recepción"
+      ],
+      "p": "Muestrear órdenes de compra: verificar que el proveedor estaba aprobado y evaluado; revisar acciones ante bajo desempeño.",
+      "r": "Insumos o servicios tercerizados no conformes que impactan al cliente final.",
+      "k": [
+        "Proveedores externos"
+      ],
+      "s": "proveedores compras outsourcing tercerización sla nube evaluación de proveedores"
+    },
+    {
+      "id": "9001-8.5.1",
+      "n": "9001",
+      "num": "8.5.1",
+      "t": "Control de la producción y de la provisión del servicio",
+      "o": "Asegurar que la producción/servicio se realiza en condiciones controladas (instrucciones, recursos, seguimiento, validación de procesos especiales).",
+      "e": [
+        "Instrucciones de trabajo vigentes",
+        "Registros de control de proceso",
+        "Validación de procesos especiales",
+        "Criterios de aceptación definidos"
+      ],
+      "p": "Observación en sitio de la operación contra las instrucciones vigentes y verificación de registros en tiempo real.",
+      "r": "Variabilidad del proceso que genera salidas no conformes.",
+      "k": [
+        "Control de la producción"
+      ],
+      "s": "operación prestación del servicio instrucciones de trabajo procesos especiales"
+    },
+    {
+      "id": "9001-8.5.2",
+      "n": "9001",
+      "num": "8.5.2",
+      "t": "Identificación y trazabilidad",
+      "o": "Garantizar que las salidas se identifican, se conoce su estado de inspección y, cuando se requiere, son trazables.",
+      "e": [
+        "Codificación de lotes / números de serie",
+        "Registros que vinculan insumos, proceso y cliente",
+        "Identificación del estado (aprobado/rechazado)"
+      ],
+      "p": "Prueba de trazabilidad: tomar un producto entregado y reconstruir su historia hacia atrás (y hacia adelante).",
+      "r": "Imposibilidad de hacer retiro de producto (recall) o investigar la causa de una falla.",
+      "k": [
+        "Trazabilidad",
+        "Gestión de configuración"
+      ],
+      "s": "lote serie identificación recall rastreo"
+    },
+    {
+      "id": "9001-8.5.3",
+      "n": "9001",
+      "num": "8.5.3",
+      "t": "Propiedad perteneciente a clientes o proveedores externos",
+      "o": "Proteger bienes, propiedad intelectual y datos personales del cliente mientras están bajo control de la organización.",
+      "e": [
+        "Registro de propiedad del cliente recibida",
+        "Controles de protección de datos personales",
+        "Notificaciones al cliente por pérdida o daño"
+      ],
+      "p": "Inspección del inventario de propiedad del cliente y verificación de que los incidentes se notificaron.",
+      "r": "Pérdida o mal uso de bienes o datos del cliente; responsabilidad legal (p. ej. Ley 1581 de 2012).",
+      "k": [
+        "Propiedad del cliente"
+      ],
+      "s": "datos personales propiedad intelectual bienes del cliente"
+    },
+    {
+      "id": "9001-8.5.6",
+      "n": "9001",
+      "num": "8.5.6",
+      "t": "Control de los cambios (en producción / servicio)",
+      "o": "Asegurar que los cambios no planificados en la producción se revisan y controlan para mantener la conformidad.",
+      "e": [
+        "Registros de revisión del cambio",
+        "Persona que autorizó el cambio",
+        "Acciones derivadas de la revisión"
+      ],
+      "p": "Muestrear cambios operativos y verificar autorización previa y evaluación de resultados.",
+      "r": "Cambios ad hoc que introducen defectos sin que nadie los detecte.",
+      "k": [
+        "Planificación de cambios",
+        "Control de la producción"
+      ],
+      "s": "cambios autorización"
+    },
+    {
+      "id": "9001-8.6",
+      "n": "9001",
+      "num": "8.6",
+      "t": "Liberación de los productos y servicios",
+      "o": "Garantizar que no se entrega nada al cliente hasta verificar el cumplimiento de requisitos, salvo aprobación de autoridad pertinente o del cliente.",
+      "e": [
+        "Registros de inspección final con criterios de aceptación",
+        "Identificación de quien autoriza la liberación",
+        "Aprobación del cliente cuando hay excepción"
+      ],
+      "p": "Inspección de registros de liberación de una muestra de entregas; verificar que el firmante está autorizado.",
+      "r": "Entrega al cliente de productos o servicios que no cumplen requisitos.",
+      "k": [
+        "Liberación"
+      ],
+      "s": "inspección final entrega aceptación despacho"
+    },
+    {
+      "id": "9001-8.7",
+      "n": "9001",
+      "num": "8.7",
+      "t": "Control de las salidas no conformes",
+      "o": "Asegurar que las salidas no conformes se identifican y controlan para prevenir su uso o entrega no intencionada.",
+      "e": [
+        "Registro de producto/servicio no conforme",
+        "Identificación y segregación física",
+        "Decisión de tratamiento (reproceso, concesión, desecho)",
+        "Autorización de concesiones"
+      ],
+      "p": "Observación del área de segregación y rastreo de registros de no conformes hasta su disposición final.",
+      "r": "Uso o entrega involuntaria de producto defectuoso al cliente.",
+      "k": [
+        "Salidas no conformes",
+        "No conformidad"
+      ],
+      "s": "producto no conforme defecto concesión reproceso segregación"
+    },
+    {
+      "id": "9001-9.1.2",
+      "n": "9001",
+      "num": "9.1.2",
+      "t": "Satisfacción del cliente",
+      "o": "Asegurar el seguimiento de la percepción del cliente sobre el grado en que se cumplen sus necesidades y expectativas.",
+      "e": [
+        "Encuestas de satisfacción / NPS",
+        "Registro de quejas y reclamos (PQRS)",
+        "Análisis de tendencias y acciones derivadas"
+      ],
+      "p": "Revisión analítica de resultados de satisfacción y muestreo de quejas para verificar que generaron acciones.",
+      "r": "Pérdida de clientes sin detección temprana de la insatisfacción.",
+      "k": [
+        "Satisfacción del cliente"
+      ],
+      "s": "encuesta nps quejas reclamos pqrs pqr percepción"
+    },
+    {
+      "id": "9001-9.1.3",
+      "n": "9001",
+      "num": "9.1.3",
+      "t": "Análisis y evaluación",
+      "o": "Garantizar que los datos de seguimiento se analizan para evaluar conformidad, satisfacción, desempeño de procesos, proveedores y eficacia de acciones.",
+      "e": [
+        "Informes de análisis de datos",
+        "Tableros de indicadores (dashboards)",
+        "Evaluación de eficacia de acciones frente a riesgos"
+      ],
+      "p": "Procedimientos analíticos sobre series de indicadores; verificar que los resultados alimentan la revisión por la dirección.",
+      "r": "Decisiones sin sustento en datos; tendencias negativas no detectadas.",
+      "k": [
+        "Indicadores",
+        "Mejora continua"
+      ],
+      "s": "kpi dashboard tablero análisis de datos estadística"
+    },
+    {
+      "id": "9001-9.2",
+      "n": "9001",
+      "num": "9.2",
+      "t": "Auditoría interna",
+      "o": "Asegurar auditorías internas planificadas que determinen si el SGC es conforme y se implementa eficazmente, con auditores objetivos e imparciales.",
+      "e": [
+        "Programa anual de auditoría",
+        "Planes, listas de verificación e informes",
+        "Evidencia de independencia de los auditores",
+        "Seguimiento de hallazgos"
+      ],
+      "p": "Comparar el programa planificado vs. ejecutado; verificar que ningún auditor auditó su propio trabajo.",
+      "r": "SGC sin autoevaluación objetiva; no conformidades ocultas hasta la auditoría externa.",
+      "k": [
+        "Auditoría interna",
+        "Programa de auditoría"
+      ],
+      "s": "auditoria interna auditores independencia imparcialidad"
+    },
+    {
+      "id": "9001-9.3",
+      "n": "9001",
+      "num": "9.3",
+      "t": "Revisión por la dirección",
+      "o": "Garantizar que la alta dirección revisa el SGC a intervalos planificados para asegurar su conveniencia, adecuación, eficacia y alineación estratégica.",
+      "e": [
+        "Acta con todas las entradas de 9.3.2 (acciones previas, cambios, desempeño, recursos, riesgos, mejoras)",
+        "Salidas: decisiones, recursos y responsables",
+        "Seguimiento de las decisiones"
+      ],
+      "p": "Inspeccionar el acta contra la lista de entradas obligatorias y seguir una decisión hasta su cierre.",
+      "r": "Dirección desinformada; SGC que no se ajusta ni mejora.",
+      "k": [
+        "Revisión por la dirección",
+        "Liderazgo"
+      ],
+      "s": "revisión gerencial comité de calidad acta"
+    },
+    {
+      "id": "9001-10.2",
+      "n": "9001",
+      "num": "10.2",
+      "t": "No conformidad y acción correctiva",
+      "o": "Asegurar que ante una no conformidad se reacciona, se elimina la causa raíz y se verifica la eficacia para evitar su repetición.",
+      "e": [
+        "Registro de no conformidades",
+        "Análisis de causa raíz (5 porqués, Ishikawa)",
+        "Plan de acción con responsables y fechas",
+        "Verificación de eficacia"
+      ],
+      "p": "Muestrear no conformidades cerradas y verificar que la causa raíz se eliminó (sin recurrencia en registros posteriores).",
+      "r": "Recurrencia de problemas; acciones solo correctivas inmediatas sin atacar la causa.",
+      "k": [
+        "No conformidad",
+        "Acción correctiva"
+      ],
+      "s": "causa raíz 5 porqués ishikawa espina de pescado plan de acción nc"
+    },
+    {
+      "id": "9001-10.3",
+      "n": "9001",
+      "num": "10.1 / 10.3",
+      "t": "Mejora continua",
+      "o": "Garantizar que se mejora continuamente la conveniencia, adecuación y eficacia del SGC (ciclo PHVA).",
+      "e": [
+        "Portafolio de proyectos de mejora",
+        "Resultados antes / después",
+        "Salidas de revisión por la dirección sobre mejora"
+      ],
+      "p": "Comparar indicadores en el tiempo e indagar por proyectos de mejora implementados y sus resultados.",
+      "r": "Estancamiento del desempeño y pérdida de competitividad.",
+      "k": [
+        "Mejora continua"
+      ],
+      "s": "phva pdca kaizen mejora"
+    }
+  ]
+}

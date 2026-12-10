@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Dashboard Familia ISO 9000</title>
+<style>
+  :root {
+    --bg: #0b0f16; --panel: #131923; --panel-2: #1a2230; --line: #263043; --line-2: #324058;
+    --ink: #e8eef6; --ink-2: #aab6c6; --ink-3: #7c8aa0;
+    --c1: #4da3ff; --c2: #35d6a0; --c3: #ffb454; --risk: #ff6b7a; --hot: #ffd166; --mark: #6b5a12;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.25);
+    --r: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; color-scheme: dark; }
+  body { margin: 0; background: radial-gradient(1200px 500px at 80% -10%, #16233a 0%, transparent 60%), var(--bg); color: var(--ink);
+    font: 14.5px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; padding-bottom: env(safe-area-inset-bottom); }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; }
+
+  /* Encabezado */
+  header.top { padding: 26px 0 16px; }
+  .eyebrow { font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
+  h1 { margin: 6px 0 6px; font-size: clamp(24px, 4.4vw, 38px); line-height: 1.1; letter-spacing: -.01em; }
+  h1 span { color: var(--c1); }
+  .sub { margin: 0; color: var(--ink-2); max-width: 820px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; color: var(--ink-3); font-size: 12.5px; }
+  .meta b { color: var(--ink-2); font-weight: 600; }
+
+  /* Barra de herramientas */
+  .toolbar { position: sticky; top: 0; z-index: 30; padding: 10px 0; background: rgba(11,15,22,.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .sbox { position: relative; }
+  .sbox svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--ink-3); pointer-events: none; }
+  #q { width: 100%; font: inherit; font-size: 16px; padding: 12px 70px 12px 42px; color: var(--ink); background: var(--panel); border: 1.5px solid var(--line-2); border-radius: 12px; outline: none; }
+  #q:focus { border-color: var(--c1); box-shadow: 0 0 0 3px rgba(77,163,255,.18); }
+  #q::-webkit-search-cancel-button { -webkit-appearance: none; }
+  .slash { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 12px; color: var(--ink-3); border: 1px solid var(--line-2); border-radius: 6px; padding: 0 7px; background: var(--panel-2); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; min-height: 28px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line-2); background: var(--panel-2); color: var(--ink); border-radius: 999px; padding: 3px 6px 3px 10px; font-size: 12.5px; }
+  .chip i { font-style: normal; color: var(--ink-3); }
+  .chip button { border: 0; background: transparent; color: var(--ink-2); font-size: 15px; line-height: 1; padding: 0 4px; border-radius: 50%; }
+  .chip button:hover { color: var(--risk); }
+  .hint { color: var(--ink-3); font-size: 12.5px; }
+  .clear-all { border: 1px solid var(--line-2); background: transparent; color: var(--ink-2); border-radius: 999px; padding: 3px 11px; font-size: 12.5px; }
+  .clear-all:hover { color: var(--ink); border-color: var(--ink-3); }
+
+  /* KPIs */
+  .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 18px 0 14px; }
+  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+  .kpi::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--kc, var(--c1)); }
+  .kpi .l { font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
+  .kpi .v { font-size: 30px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .kpi .v small { font-size: 14px; color: var(--ink-3); font-weight: 500; margin-left: 4px; }
+  .kpi .d { font-size: 12.5px; color: var(--ink-2); }
+
+  /* Paneles */
+  .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; box-shadow: var(--shadow); min-width: 0; }
+  .panel h2 { margin: 0; font-size: 15px; font-weight: 650; }
+  .panel .pd { margin: 2px 0 12px; color: var(--ink-3); font-size: 12.5px; }
+  .s4 { grid-column: span 4; } .s5 { grid-column: span 5; } .s7 { grid-column: span 7; } .s8 { grid-column: span 8; } .s6 { grid-column: span 6; } .s12 { grid-column: span 12; }
+
+  /* Dona */
+  .donut-wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  svg.donut { width: 168px; height: 168px; flex: none; }
+  .seg { fill: none; stroke-width: 6.2; cursor: pointer; transition: opacity .15s, stroke-width .15s; }
+  .seg:hover { stroke-width: 7.4; }
+  .donut text { fill: var(--ink); text-anchor: middle; pointer-events: none; }
+  .legend { display: grid; gap: 6px; flex: 1; min-width: 150px; }
+  .lg { display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 9px; border: 1px solid transparent; background: transparent; text-align: left; width: 100%; }
+  .lg:hover { background: var(--panel-2); }
+  .lg[aria-pressed="true"] { border-color: var(--line-2); background: var(--panel-2); }
+  .lg .dot { width: 12px; height: 12px; border-radius: 4px; }
+  .lg .nm { font-weight: 600; font-size: 13px; }
+  .lg .nm small { display: block; color: var(--ink-3); font-weight: 400; font-size: 11.5px; }
+  .lg .ct { font-variant-numeric: tabular-nums; color: var(--ink-2); font-size: 13px; }
+
+  /* Barras */
+  .bars { display: grid; gap: 4px; }
+  .bar { display: grid; grid-template-columns: minmax(110px, 40%) 1fr 28px; gap: 10px; align-items: center; background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 4px 6px; text-align: left; width: 100%; }
+  .bar:hover { background: var(--panel-2); }
+  .bar[aria-pressed="true"] { border-color: var(--line-2); background: var(--panel-2); }
+  .bar .bl { font-size: 12.5px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar .bt { height: 10px; background: #0e141d; border-radius: 6px; overflow: hidden; }
+  .bar .bt i { display: block; height: 100%; border-radius: 6px; transition: width .35s ease; }
+  .bar .bv { font-variant-numeric: tabular-nums; font-size: 12.5px; text-align: right; color: var(--ink); }
+  .bar.zero { opacity: .4; }
+  .bgrp { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; margin: 8px 0 2px 6px; }
+
+  /* Mapa de calor */
+  .heat { display: grid; grid-template-columns: minmax(120px, 1.6fr) repeat(3, 1fr) .7fr; gap: 4px; font-size: 12.5px; }
+  .heat > * { min-width: 0; }
+  .hh { font-size: 11px; color: var(--ink-3); font-weight: 600; text-align: center; padding: 4px 2px; background: transparent; border: 0; border-radius: 6px; text-transform: uppercase; letter-spacing: .04em; }
+  button.hh:hover { background: var(--panel-2); color: var(--ink); }
+  .hh[aria-pressed="true"] { color: var(--ink); background: var(--panel-2); }
+  .hr { text-align: left; background: transparent; border: 0; border-radius: 6px; padding: 7px 6px; color: var(--ink-2); display: flex; align-items: center; }
+  .hr:hover, .hr[aria-pressed="true"] { background: var(--panel-2); color: var(--ink); }
+  .hc { border: 1px solid transparent; border-radius: 7px; padding: 7px 0; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); background: rgba(var(--hc), calc(.07 + var(--a) * .6)); }
+  .hc:hover { border-color: var(--ink-2); }
+  .hc[aria-pressed="true"] { border-color: var(--hot); box-shadow: 0 0 0 1px var(--hot) inset; }
+  .hc.zero { color: var(--ink-3); font-weight: 400; }
+  .ht { text-align: center; padding: 7px 0; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+  /* Nube */
+  .cloud { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .kw { border: 1px solid transparent; border-radius: 999px; padding: 3px 11px; background: var(--bg-k); color: var(--fg-k); font-size: calc(12px + var(--w) * 5px); font-weight: 500; transition: transform .1s, opacity .15s; }
+  .kw:hover { transform: translateY(-1px); border-color: var(--fg-k); }
+  .kw[aria-pressed="true"] { outline: 2px solid var(--hot); outline-offset: 1px; }
+  .kw.zero { opacity: .28; }
+  .kw .n { font-size: 11px; opacity: .65; margin-left: 4px; font-variant-numeric: tabular-nums; }
+  .g1 { --bg-k: rgba(77,163,255,.14); --fg-k: #8cc2ff; }
+  .g2 { --bg-k: rgba(53,214,160,.14); --fg-k: #6fe6bd; }
+  .g3 { --bg-k: rgba(255,180,84,.14); --fg-k: #ffc982; }
+
+  /* Fichas */
+  .rhead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 22px 0 10px; flex-wrap: wrap; }
+  .rhead h2 { margin: 0; font-size: 18px; }
+  .rhead span { color: var(--ink-3); font-size: 13px; }
+  #results { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; border-top: 3px solid var(--nc); }
+  .ch { padding: 12px 14px 10px; border-bottom: 1px solid var(--line); }
+  .cm { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge { font-size: 11.5px; font-weight: 650; padding: 2px 8px; border-radius: 6px; background: color-mix(in srgb, var(--nc) 18%, transparent); color: var(--nc); }
+  .num { font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .card h3 { margin: 5px 0 0; font-size: 14.5px; line-height: 1.3; font-weight: 600; }
+  .fl { margin: 0; padding: 2px 14px 8px; }
+  .f { display: grid; grid-template-columns: 20px 1fr; gap: 0 8px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+  .f:last-child { border-bottom: 0; }
+  .f .ix { width: 20px; height: 20px; border-radius: 50%; background: var(--panel-2); color: var(--ink-2); font-size: 11px; font-weight: 700; display: grid; place-items: center; margin-top: 1px; }
+  .f.rk .ix { background: rgba(255,107,122,.18); color: var(--risk); }
+  .f dt { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); font-weight: 650; cursor: help; width: fit-content; }
+  .f dd { margin: 2px 0 0; grid-column: 2; font-size: 13.5px; color: var(--ink); }
+  .f ul { margin: 2px 0 0; padding-left: 17px; }
+  .cf { margin-top: auto; padding: 9px 14px 12px; border-top: 1px solid var(--line); background: rgba(255,255,255,.015); display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { border: 1px solid var(--line-2); background: transparent; color: var(--ink-2); border-radius: 999px; padding: 1px 9px; font-size: 11.5px; }
+  .tag:hover { color: var(--ink); border-color: var(--ink-3); }
+  .tag.t { border-style: dashed; }
+  .tag.r { border-color: rgba(255,107,122,.5); color: #ff9ca7; }
+  mark { background: var(--mark); color: var(--ink); border-radius: 3px; padding: 0 1px; }
+  .more { display: block; margin: 16px auto 0; padding: 9px 22px; background: var(--panel-2); border: 1px solid var(--line-2); border-radius: 999px; color: var(--ink); }
+  .more:hover { border-color: var(--c1); }
+  .empty { grid-column: 1 / -1; text-align: center; padding: 40px 16px; color: var(--ink-2); background: var(--panel); border: 1px dashed var(--line-2); border-radius: var(--r); }
+  .empty h3 { margin: 0 0 6px; color: var(--ink); font-size: 18px; }
+
+  footer { margin-top: 34px; border-top: 1px solid var(--line); padding: 18px 0 30px; color: var(--ink-3); font-size: 12.5px; }
+  footer b { color: var(--ink-2); }
+
+  /* Tooltip */
+  #tip { position: fixed; z-index: 100; max-width: 300px; pointer-events: none; background: #0a0e14; border: 1px solid var(--line-2); border-radius: 10px; padding: 8px 11px; font-size: 12.5px; line-height: 1.45; color: var(--ink); box-shadow: 0 10px 30px rgba(0,0,0,.55); }
+  #tip[hidden] { display: none; }
+  #tip b { color: var(--hot); font-weight: 650; }
+  #tip small { color: var(--ink-3); }
+
+  @media (max-width: 1000px) {
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .kpi:last-child { grid-column: span 2; }
+    .s4, .s5, .s7, .s8, .s6 { grid-column: span 12; }
+  }
+  @media (max-width: 560px) {
+    #results { grid-template-columns: 1fr; }
+    .slash { display: none; }
+    #q { padding-right: 14px; }
+    .bar { grid-template-columns: minmax(90px, 46%) 1fr 26px; gap: 8px; }
+    .kpi .v { font-size: 26px; }
+    .heat { font-size: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">Auditoría de Sistemas · Grupo 7 · Analítica del marco normativo</div>
+    <h1>Dashboard <span>Familia ISO 9000</span></h1>
+    <p class="sub">Vista analítica de las fichas de auditoría de ISO 9001, ISO 19011 e ISO/IEC 90003. Haz clic en cualquier gráfico, palabra clave o etiqueta para filtrar; pasa el cursor sobre los objetos para ver su detalle.</p>
+    <div class="meta">
+      <span><b>Corporación Universitaria Empresarial de Salamanca</b> · Ingeniería de Sistemas de Información</span>
+      <span><b>Integrantes:</b> Yenesio Restrepo, Víctor Cubillos, Jesús Guillermo Pacheco, Rodrigo Mendoza, José Luis Hincapié C.</span>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <div class="sbox">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Buscar por palabra clave, numeral (ej. 8.4), control o concepto…" aria-label="Buscar fichas de auditoría">
+      <span class="slash" aria-hidden="true">/</span>
+    </div>
+    <div class="chips" id="chips" aria-live="polite"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="kpis" id="kpis" aria-label="Indicadores clave"></section>
+
+  <section class="grid">
+    <div class="panel s4">
+      <h2>Fichas por norma</h2>
+      <p class="pd">Distribución de la base de conocimiento. Clic para filtrar por norma.</p>
+      <div class="donut-wrap" id="donut"></div>
+    </div>
+    <div class="panel s8">
+      <h2>Cobertura por capítulo / cláusula</h2>
+      <p class="pd">Número de fichas por cláusula de cada norma. Identifica dónde se concentra (o falta) cobertura.</p>
+      <div class="bars" id="caps"></div>
+    </div>
+    <div class="panel s7">
+      <h2>Técnicas de auditoría × norma</h2>
+      <p class="pd">Cuántas fichas recomiendan cada técnica. Clic en una celda, fila o columna para cruzar filtros.</p>
+      <div class="heat" id="heat"></div>
+    </div>
+    <div class="panel s5">
+      <h2>Riesgos asociados por tema</h2>
+      <p class="pd">Qué se pone en juego cuando el control falla. Una ficha puede tocar varios temas.</p>
+      <div class="bars" id="risks"></div>
+    </div>
+    <div class="panel s12">
+      <h2>Índice de palabras clave</h2>
+      <p class="pd">El tamaño indica cuántas fichas enlazan el término; se atenúan las que no tienen resultados con los filtros actuales.</p>
+      <div class="cloud" id="cloud"></div>
+    </div>
+  </section>
+
+  <div class="rhead"><h2>Fichas de auditoría</h2><span id="rcount"></span></div>
+  <div id="results"></div>
+  <button class="more" id="more" type="button" hidden>Mostrar más fichas</button>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>Herramienta exclusivamente de consulta.</b> Sin módulos transaccionales, generadores de informes ni simuladores. Numeración según ISO 9001:2015 (incl. Enmienda 1:2024), ISO 19011:2018 e ISO/IEC 90003:2018. La ISO 9001:2026 mantiene las cláusulas 4–10, pero algunos subnumerales cambiaron: verifica la edición vigente. Contenido sintetizado con fines académicos; no reproduce el texto literal de las normas.
+  </div>
+</footer>
+
+<div id="tip" role="tooltip" hidden></div>
+
+<!-- Fuentes de datos (3 archivos JSON incrustados) -->
+<script type="application/json" id="j9001">{"norma":{"id":"9001","nombre":"ISO 9001:2015","desc":"Sistemas de gestión de la calidad — Requisitos"},"keywords":["Contexto","Partes interesadas","Alcance del SGC","Enfoque a procesos","Liderazgo","Política de calidad","Roles y responsabilidades","Riesgos y oportunidades","Objetivos de calidad","Planificación de cambios","Infraestructura","Equipos de medición","Conocimiento organizacional","Competencia","Toma de conciencia","Comunicación","Información documentada","Requisitos del cliente","Diseño y desarrollo","Proveedores externos","Control de la producción","Trazabilidad","Propiedad del cliente","Liberación","Salidas no conformes","Satisfacción del cliente","Indicadores","Auditoría interna","Revisión por la dirección","No conformidad","Acción correctiva","Mejora continua"],"fichas":[{"id":"9001-4.1","n":"9001","num":"4.1","t":"Comprensión de la organización y de su contexto","o":"Asegurar que se identifican y revisan las cuestiones internas y externas que afectan la capacidad del SGC para lograr sus resultados previstos.","e":["Análisis DOFA / PESTEL vigente y fechado","Actas de revisión periódica del contexto","Cuestiones de cambio climático evaluadas (Enmienda 1:2024)"],"p":"Indagación con la alta dirección + inspección documental; rastrear que las cuestiones identificadas se reflejen en la matriz de riesgos (6.1) y en los objetivos (6.2).","r":"SGC desalineado de la realidad del negocio; riesgos estratégicos sin identificar ni tratar.","k":["Contexto","Riesgos y oportunidades"],"s":"dofa foda pestel entorno estrategia cuestiones internas externas clima"},{"id":"9001-4.2","n":"9001","num":"4.2","t":"Necesidades y expectativas de las partes interesadas","o":"Garantizar que se conocen y actualizan los requisitos pertinentes de clientes, reguladores, empleados, proveedores y accionistas.","e":["Matriz de partes interesadas con requisitos pertinentes","Normograma (requisitos legales y reglamentarios)","Evidencia de actualización periódica"],"p":"Inspección de la matriz y muestreo de 2–3 requisitos para rastrearlos hasta el proceso o control que los atiende.","r":"Incumplimiento de requisitos legales o contractuales; sanciones y pérdida de contratos.","k":["Partes interesadas","Contexto"],"s":"stakeholders grupos de interés normograma requisitos legales"},{"id":"9001-4.3","n":"9001","num":"4.3","t":"Determinación del alcance del SGC","o":"Asegurar que el alcance declarado (productos, servicios, sedes) es real y que toda exclusión de requisitos está justificada.","e":["Documento de alcance aprobado","Justificación de requisitos no aplicables","Certificado consistente con el alcance documentado"],"p":"Comparar el alcance documentado contra la operación observada (sedes, servicios, procesos tercerizados).","r":"Exclusiones injustificadas que dejan procesos críticos fuera del control del SGC.","k":["Alcance del SGC"],"s":"exclusiones no aplicable sedes límites"},{"id":"9001-4.4","n":"9001","num":"4.4","t":"Sistema de gestión de la calidad y sus procesos","o":"Asegurar que los procesos del SGC están definidos con entradas, salidas, secuencia, responsables, indicadores y riesgos.","e":["Mapa de procesos","Caracterizaciones de proceso (SIPOC)","Indicadores y responsables por proceso"],"p":"Recorrido (walkthrough) de un proceso de punta a punta comparando la caracterización documentada con la práctica real.","r":"Procesos sin dueño ni control; fallas en las interfaces entre áreas.","k":["Enfoque a procesos"],"s":"mapa de procesos caracterización sipoc interacción phva"},{"id":"9001-5.1","n":"9001","num":"5.1","t":"Liderazgo y compromiso (incluye 5.1.2 Enfoque al cliente)","o":"Verificar que la alta dirección asume la rendición de cuentas del SGC, asigna recursos y mantiene el foco en el cliente.","e":["Actas de comité con participación de la alta dirección","Presupuesto / recursos aprobados para el SGC","Comunicados de la dirección sobre calidad"],"p":"Entrevista a la alta dirección (ISO 19011 A.9) y verificación de decisiones registradas sobre el SGC.","r":"SGC \"de papel\" sin respaldo ni recursos; pérdida de foco en el cliente.","k":["Liderazgo","Satisfacción del cliente"],"s":"alta dirección gerencia compromiso enfoque al cliente rendición de cuentas"},{"id":"9001-5.2","n":"9001","num":"5.2","t":"Política de la calidad","o":"Asegurar una política apropiada al propósito de la organización, comunicada, entendida y que sirva de marco para los objetivos.","e":["Política aprobada, fechada y versionada","Evidencia de difusión (intranet, inducción, carteleras)","Disponibilidad para partes interesadas"],"p":"Inspección documental + indagación a personal operativo sobre cómo su trabajo contribuye a la política.","r":"Política genérica que nadie comprende; objetivos de calidad sin marco de referencia.","k":["Política de calidad","Toma de conciencia"],"s":"politica directriz compromiso"},{"id":"9001-5.3","n":"9001","num":"5.3","t":"Roles, responsabilidades y autoridades","o":"Garantizar que las responsabilidades y autoridades del SGC están asignadas, comunicadas y entendidas.","e":["Organigrama vigente","Manual de funciones / perfiles de cargo","Designación formal del responsable del SGC","Matriz RACI"],"p":"Indagación cruzada: preguntar a responsables de proceso por sus autoridades y contrastar con lo documentado.","r":"Vacíos de responsabilidad; nadie informa el desempeño del SGC a la dirección.","k":["Roles y responsabilidades"],"s":"organigrama raci funciones cargos autoridad"},{"id":"9001-6.1","n":"9001","num":"6.1","t":"Acciones para abordar riesgos y oportunidades","o":"Asegurar que se identifican, valoran y tratan los riesgos y oportunidades del SGC y que se evalúa la eficacia de las acciones.","e":["Matriz de riesgos y oportunidades con valoración","Planes de tratamiento con responsable y fecha","Evaluación de eficacia de las acciones"],"p":"Seleccionar una muestra de riesgos altos; re-ejecutar la valoración y verificar ejecución y eficacia de los controles.","r":"Materialización de riesgos previsibles; oportunidades de mejora no aprovechadas.","k":["Riesgos y oportunidades"],"s":"pensamiento basado en riesgos matriz de riesgos probabilidad impacto tratamiento"},{"id":"9001-6.2","n":"9001","num":"6.2","t":"Objetivos de la calidad y planificación para lograrlos","o":"Garantizar objetivos medibles, coherentes con la política, con qué se hará, recursos, responsable, plazo y forma de evaluación.","e":["Objetivos con meta, responsable y plazo","Fichas técnicas de indicadores","Reportes de seguimiento periódico"],"p":"Re-ejecución: recalcular un indicador desde los datos fuente y compararlo con el valor reportado.","r":"Metas no medibles o datos manipulados que llevan a decisiones erróneas.","k":["Objetivos de calidad","Indicadores"],"s":"metas kpi smart medibles"},{"id":"9001-6.3","n":"9001","num":"6.3","t":"Planificación de los cambios","o":"Asegurar que los cambios al SGC se planifican considerando propósito, consecuencias, integridad del sistema, recursos y responsables.","e":["Procedimiento de gestión del cambio","Solicitudes de cambio con análisis de impacto","Aprobaciones previas a la ejecución"],"p":"Muestrear cambios recientes (reestructuración, nuevo sistema, nuevo proceso) y verificar que fueron planificados antes de ejecutarse.","r":"Cambios no controlados que degradan la integridad del SGC o interrumpen el servicio.","k":["Planificación de cambios"],"s":"gestión del cambio impacto"},{"id":"9001-7.1.3","n":"9001","num":"7.1.3","t":"Infraestructura","o":"Asegurar que edificios, equipos, software y TIC necesarios para la conformidad del producto/servicio se proveen y mantienen.","e":["Inventario de activos (incluye hardware y software)","Plan y registros de mantenimiento preventivo","Contratos de soporte y garantías"],"p":"Observación de instalaciones y cotejo de una muestra de activos contra inventario y bitácoras de mantenimiento.","r":"Fallas de equipos o plataformas TI que impiden cumplir los requisitos del cliente.","k":["Infraestructura"],"s":"activos equipos hardware mantenimiento preventivo tic servidores"},{"id":"9001-7.1.5","n":"9001","num":"7.1.5","t":"Recursos de seguimiento y medición","o":"Garantizar resultados de medición válidos mediante equipos calibrados o verificados, identificados y protegidos.","e":["Listado maestro de equipos de medición","Certificados de calibración con trazabilidad metrológica","Etiquetas de estado de calibración","Análisis de equipos fuera de tolerancia"],"p":"Inspección física de equipos en uso: identificación, vigencia de calibración y validez de resultados previos si se halló desviación.","r":"Mediciones erróneas que permiten liberar producto no conforme.","k":["Equipos de medición"],"s":"calibración metrología verificación instrumentos patrones"},{"id":"9001-7.1.6","n":"9001","num":"7.1.6","t":"Conocimientos de la organización","o":"Asegurar que el conocimiento necesario para operar los procesos se determina, conserva y está disponible.","e":["Repositorio de lecciones aprendidas","Bases de conocimiento / wikis","Planes de transferencia ante rotación de personal clave"],"p":"Indagación sobre cómo se conserva el conocimiento ante la salida de personal + inspección de la base de conocimiento.","r":"Pérdida de know-how crítico por rotación o retiro de personal clave.","k":["Conocimiento organizacional"],"s":"lecciones aprendidas know how gestión del conocimiento wiki"},{"id":"9001-7.2","n":"9001","num":"7.2 / 7.3","t":"Competencia y toma de conciencia","o":"Asegurar que el personal es competente (educación, formación, experiencia) y consciente de su contribución al SGC.","e":["Perfiles de cargo con requisitos de competencia","Hojas de vida y certificados","Plan de formación y evaluación de su eficacia","Registros de inducción"],"p":"Muestrear personal de procesos críticos y comparar su formación/experiencia con el perfil; entrevistar sobre política y objetivos.","r":"Errores operativos y no conformidades por personal no calificado o desinformado.","k":["Competencia","Toma de conciencia"],"s":"capacitación formación entrenamiento perfil inducción concienciación"},{"id":"9001-7.4","n":"9001","num":"7.4","t":"Comunicación","o":"Garantizar comunicaciones internas y externas definidas: qué, cuándo, a quién, cómo y quién comunica.","e":["Matriz de comunicaciones","Registros de comunicaciones internas y externas","Canales formales con clientes"],"p":"Inspección de la matriz y verificación de muestras de comunicaciones emitidas; entrevistas al personal.","r":"Información crítica que no llega a tiempo; malentendidos con clientes y partes interesadas.","k":["Comunicación"],"s":"matriz de comunicaciones canales"},{"id":"9001-7.5","n":"9001","num":"7.5","t":"Información documentada","o":"Asegurar que documentos y registros se crean, aprueban, actualizan, protegen, conservan y están disponibles donde se necesitan.","e":["Listado maestro de documentos y registros","Control de versiones y aprobaciones","Tabla de retención documental","Copias de seguridad y permisos de acceso"],"p":"Comparar documentos en puestos de trabajo vs. listado maestro (versión vigente); verificar backup y prueba de restauración.","r":"Uso de documentos obsoletos; pérdida, alteración o acceso no autorizado a registros.","k":["Información documentada","Control de versiones"],"s":"control de documentos registros listado maestro retención backup copias de seguridad procedimientos manual"},{"id":"9001-8.2","n":"9001","num":"8.2","t":"Requisitos para los productos y servicios","o":"Garantizar que los requisitos del cliente se determinan y revisan antes de comprometerse a suministrar el producto o servicio.","e":["Contratos / órdenes con evidencia de revisión previa","Registro de revisión de requisitos y capacidad","Cambios contractuales comunicados a las áreas"],"p":"Muestrear pedidos y verificar la revisión previa a la aceptación y la confirmación de capacidad de cumplimiento.","r":"Compromisos que la organización no puede cumplir; reclamos, penalidades y pérdida de clientes.","k":["Requisitos del cliente"],"s":"contrato pedido orden revisión de requisitos cotización"},{"id":"9001-8.3","n":"9001","num":"8.3","t":"Diseño y desarrollo de los productos y servicios","o":"Asegurar un proceso de diseño controlado: planificación, entradas, controles (revisión, verificación, validación), salidas y cambios.","e":["Plan de diseño con etapas y responsables","Entradas de diseño documentadas","Registros de revisión, verificación y validación","Control de cambios de diseño"],"p":"Rastreo de un proyecto: entradas → salidas → verificación → validación; confirmar aprobaciones en cada etapa.","r":"Productos que no cumplen requisitos o el uso previsto; reprocesos costosos.","k":["Diseño y desarrollo","Verificación y validación"],"s":"diseño proyecto entradas salidas"},{"id":"9001-8.4","n":"9001","num":"8.4","t":"Control de procesos, productos y servicios suministrados externamente","o":"Garantizar que lo provisto por proveedores externos (incluye outsourcing y nube) cumple requisitos mediante selección, evaluación y seguimiento.","e":["Criterios de selección, evaluación y reevaluación","Lista de proveedores aprobados","Acuerdos de nivel de servicio (SLA)","Registros de inspección en recepción"],"p":"Muestrear órdenes de compra: verificar que el proveedor estaba aprobado y evaluado; revisar acciones ante bajo desempeño.","r":"Insumos o servicios tercerizados no conformes que impactan al cliente final.","k":["Proveedores externos"],"s":"proveedores compras outsourcing tercerización sla nube evaluación de proveedores"},{"id":"9001-8.5.1","n":"9001","num":"8.5.1","t":"Control de la producción y de la provisión del servicio","o":"Asegurar que la producción/servicio se realiza en condiciones controladas (instrucciones, recursos, seguimiento, validación de procesos especiales).","e":["Instrucciones de trabajo vigentes","Registros de control de proceso","Validación de procesos especiales","Criterios de aceptación definidos"],"p":"Observación en sitio de la operación contra las instrucciones vigentes y verificación de registros en tiempo real.","r":"Variabilidad del proceso que genera salidas no conformes.","k":["Control de la producción"],"s":"operación prestación del servicio instrucciones de trabajo procesos especiales"},{"id":"9001-8.5.2","n":"9001","num":"8.5.2","t":"Identificación y trazabilidad","o":"Garantizar que las salidas se identifican, se conoce su estado de inspección y, cuando se requiere, son trazables.","e":["Codificación de lotes / números de serie","Registros que vinculan insumos, proceso y cliente","Identificación del estado (aprobado/rechazado)"],"p":"Prueba de trazabilidad: tomar un producto entregado y reconstruir su historia hacia atrás (y hacia adelante).","r":"Imposibilidad de hacer retiro de producto (recall) o investigar la causa de una falla.","k":["Trazabilidad","Gestión de configuración"],"s":"lote serie identificación recall rastreo"},{"id":"9001-8.5.3","n":"9001","num":"8.5.3","t":"Propiedad perteneciente a clientes o proveedores externos","o":"Proteger bienes, propiedad intelectual y datos personales del cliente mientras están bajo control de la organización.","e":["Registro de propiedad del cliente recibida","Controles de protección de datos personales","Notificaciones al cliente por pérdida o daño"],"p":"Inspección del inventario de propiedad del cliente y verificación de que los incidentes se notificaron.","r":"Pérdida o mal uso de bienes o datos del cliente; responsabilidad legal (p. ej. Ley 1581 de 2012).","k":["Propiedad del cliente"],"s":"datos personales propiedad intelectual bienes del cliente"},{"id":"9001-8.5.6","n":"9001","num":"8.5.6","t":"Control de los cambios (en producción / servicio)","o":"Asegurar que los cambios no planificados en la producción se revisan y controlan para mantener la conformidad.","e":["Registros de revisión del cambio","Persona que autorizó el cambio","Acciones derivadas de la revisión"],"p":"Muestrear cambios operativos y verificar autorización previa y evaluación de resultados.","r":"Cambios ad hoc que introducen defectos sin que nadie los detecte.","k":["Planificación de cambios","Control de la producción"],"s":"cambios autorización"},{"id":"9001-8.6","n":"9001","num":"8.6","t":"Liberación de los productos y servicios","o":"Garantizar que no se entrega nada al cliente hasta verificar el cumplimiento de requisitos, salvo aprobación de autoridad pertinente o del cliente.","e":["Registros de inspección final con criterios de aceptación","Identificación de quien autoriza la liberación","Aprobación del cliente cuando hay excepción"],"p":"Inspección de registros de liberación de una muestra de entregas; verificar que el firmante está autorizado.","r":"Entrega al cliente de productos o servicios que no cumplen requisitos.","k":["Liberación"],"s":"inspección final entrega aceptación despacho"},{"id":"9001-8.7","n":"9001","num":"8.7","t":"Control de las salidas no conformes","o":"Asegurar que las salidas no conformes se identifican y controlan para prevenir su uso o entrega no intencionada.","e":["Registro de producto/servicio no conforme","Identificación y segregación física","Decisión de tratamiento (reproceso, concesión, desecho)","Autorización de concesiones"],"p":"Observación del área de segregación y rastreo de registros de no conformes hasta su disposición final.","r":"Uso o entrega involuntaria de producto defectuoso al cliente.","k":["Salidas no conformes","No conformidad"],"s":"producto no conforme defecto concesión reproceso segregación"},{"id":"9001-9.1.2","n":"9001","num":"9.1.2","t":"Satisfacción del cliente","o":"Asegurar el seguimiento de la percepción del cliente sobre el grado en que se cumplen sus necesidades y expectativas.","e":["Encuestas de satisfacción / NPS","Registro de quejas y reclamos (PQRS)","Análisis de tendencias y acciones derivadas"],"p":"Revisión analítica de resultados de satisfacción y muestreo de quejas para verificar que generaron acciones.","r":"Pérdida de clientes sin detección temprana de la insatisfacción.","k":["Satisfacción del cliente"],"s":"encuesta nps quejas reclamos pqrs pqr percepción"},{"id":"9001-9.1.3","n":"9001","num":"9.1.3","t":"Análisis y evaluación","o":"Garantizar que los datos de seguimiento se analizan para evaluar conformidad, satisfacción, desempeño de procesos, proveedores y eficacia de acciones.","e":["Informes de análisis de datos","Tableros de indicadores (dashboards)","Evaluación de eficacia de acciones frente a riesgos"],"p":"Procedimientos analíticos sobre series de indicadores; verificar que los resultados alimentan la revisión por la dirección.","r":"Decisiones sin sustento en datos; tendencias negativas no detectadas.","k":["Indicadores","Mejora continua"],"s":"kpi dashboard tablero análisis de datos estadística"},{"id":"9001-9.2","n":"9001","num":"9.2","t":"Auditoría interna","o":"Asegurar auditorías internas planificadas que determinen si el SGC es conforme y se implementa eficazmente, con auditores objetivos e imparciales.","e":["Programa anual de auditoría","Planes, listas de verificación e informes","Evidencia de independencia de los auditores","Seguimiento de hallazgos"],"p":"Comparar el programa planificado vs. ejecutado; verificar que ningún auditor auditó su propio trabajo.","r":"SGC sin autoevaluación objetiva; no conformidades ocultas hasta la auditoría externa.","k":["Auditoría interna","Programa de auditoría"],"s":"auditoria interna auditores independencia imparcialidad"},{"id":"9001-9.3","n":"9001","num":"9.3","t":"Revisión por la dirección","o":"Garantizar que la alta dirección revisa el SGC a intervalos planificados para asegurar su conveniencia, adecuación, eficacia y alineación estratégica.","e":["Acta con todas las entradas de 9.3.2 (acciones previas, cambios, desempeño, recursos, riesgos, mejoras)","Salidas: decisiones, recursos y responsables","Seguimiento de las decisiones"],"p":"Inspeccionar el acta contra la lista de entradas obligatorias y seguir una decisión hasta su cierre.","r":"Dirección desinformada; SGC que no se ajusta ni mejora.","k":["Revisión por la dirección","Liderazgo"],"s":"revisión gerencial comité de calidad acta"},{"id":"9001-10.2","n":"9001","num":"10.2","t":"No conformidad y acción correctiva","o":"Asegurar que ante una no conformidad se reacciona, se elimina la causa raíz y se verifica la eficacia para evitar su repetición.","e":["Registro de no conformidades","Análisis de causa raíz (5 porqués, Ishikawa)","Plan de acción con responsables y fechas","Verificación de eficacia"],"p":"Muestrear no conformidades cerradas y verificar que la causa raíz se eliminó (sin recurrencia en registros posteriores).","r":"Recurrencia de problemas; acciones solo correctivas inmediatas sin atacar la causa.","k":["No conformidad","Acción correctiva"],"s":"causa raíz 5 porqués ishikawa espina de pescado plan de acción nc"},{"id":"9001-10.3","n":"9001","num":"10.1 / 10.3","t":"Mejora continua","o":"Garantizar que se mejora continuamente la conveniencia, adecuación y eficacia del SGC (ciclo PHVA).","e":["Portafolio de proyectos de mejora","Resultados antes / después","Salidas de revisión por la dirección sobre mejora"],"p":"Comparar indicadores en el tiempo e indagar por proyectos de mejora implementados y sus resultados.","r":"Estancamiento del desempeño y pérdida de competitividad.","k":["Mejora continua"],"s":"phva pdca kaizen mejora"}]}</script>
+<script type="application/json" id="j19011">{"norma":{"id":"19011","nombre":"ISO 19011:2018","desc":"Directrices para la auditoría de sistemas de gestión"},"keywords":["Principios de auditoría","Programa de auditoría","Plan de auditoría","Evidencia de auditoría","Muestreo","Hallazgos","Informe de auditoría","Competencia del auditor","Auditoría remota"],"fichas":[{"id":"19011-4","n":"19011","num":"Cláusula 4","t":"Principios de auditoría","o":"Asegurar auditorías confiables mediante 7 principios: integridad, presentación imparcial, debido cuidado profesional, confidencialidad, independencia, enfoque basado en evidencia y en riesgos.","e":["Declaraciones de independencia / conflicto de interés","Acuerdos de confidencialidad firmados","Papeles de trabajo que soportan cada conclusión"],"p":"Revisión de papeles de trabajo: cada conclusión debe estar soportada por evidencia verificable; confirmar declaraciones de independencia.","r":"Conclusiones sesgadas o sin sustento; pérdida de credibilidad del proceso de auditoría.","k":["Principios de auditoría"],"s":"integridad imparcialidad independencia confidencialidad ética debido cuidado profesional"},{"id":"19011-5.2","n":"19011","num":"5.2","t":"Establecimiento de los objetivos del programa de auditoría","o":"Garantizar que el programa tiene objetivos alineados con la dirección estratégica, los riesgos y los requisitos del sistema de gestión.","e":["Objetivos del programa documentados","Aprobación de la alta dirección","Relación con riesgos y resultados previos"],"p":"Inspección documental y entrevista al responsable de gestionar el programa.","r":"Auditorías sin propósito definido que no agregan valor.","k":["Programa de auditoría"],"s":"objetivos programa"},{"id":"19011-5.3","n":"19011","num":"5.3","t":"Riesgos y oportunidades del programa de auditoría","o":"Asegurar que se evalúan los riesgos que afectan al programa: planificación, recursos, selección del equipo, comunicación y disponibilidad del auditado.","e":["Análisis de riesgos del programa","Acciones para recursos insuficientes o conflictos de agenda","Registro de reprogramaciones"],"p":"Comparar el análisis de riesgos con incidencias reales del programa (cancelaciones, auditorías incompletas).","r":"Programa incumplido por falta de recursos o auditores no competentes.","k":["Programa de auditoría","Riesgos y oportunidades"],"s":"riesgos del programa"},{"id":"19011-5.4","n":"19011","num":"5.4 / 5.5","t":"Establecimiento e implementación del programa de auditoría","o":"Definir extensión, recursos y, para cada auditoría, objetivos, alcance, criterios, métodos y equipo auditor.","e":["Programa con frecuencia por proceso según importancia y resultados previos","Asignación de auditor líder y equipo","Registros del programa (5.5.7)"],"p":"Verificar que la frecuencia de auditoría de procesos críticos responde a su riesgo y a hallazgos anteriores.","r":"Procesos críticos sin auditar dentro del ciclo de certificación.","k":["Programa de auditoría","Plan de auditoría"],"s":"alcance criterios métodos auditor líder frecuencia"},{"id":"19011-5.6","n":"19011","num":"5.6 / 5.7","t":"Seguimiento, revisión y mejora del programa de auditoría","o":"Asegurar que se mide el cumplimiento y la eficacia del programa y que se mejora con base en los resultados.","e":["Indicadores del programa (cumplimiento, eficacia)","Retroalimentación del auditado","Evaluación de desempeño de auditores","Informe de revisión del programa"],"p":"Revisión analítica del cumplimiento del programa y verificación de las acciones de mejora derivadas.","r":"Programa que no evoluciona; repetición de errores de auditoría.","k":["Programa de auditoría","Mejora continua"],"s":"seguimiento programa revisión"},{"id":"19011-6.3","n":"19011","num":"6.2 / 6.3","t":"Inicio y preparación de la auditoría (plan de auditoría)","o":"Asegurar contacto inicial, viabilidad, revisión de información documentada y un plan con objetivos, alcance, criterios, agenda y roles.","e":["Comunicación inicial con el auditado","Revisión previa de información documentada","Plan de auditoría aprobado y comunicado","Listas de verificación"],"p":"Inspeccionar el plan: debe incluir objetivos, alcance, criterios, métodos, fechas, lugares y roles, y haberse comunicado al auditado.","r":"Auditoría desorganizada con cobertura incompleta del alcance.","k":["Plan de auditoría"],"s":"plan agenda lista de verificación checklist preparación viabilidad"},{"id":"19011-6.4.3","n":"19011","num":"6.4.3 / 6.4.10","t":"Reunión de apertura y reunión de cierre","o":"Confirmar acuerdos del plan al inicio y presentar hallazgos y conclusiones al cierre de forma comprendida y reconocida por el auditado.","e":["Actas y listas de asistencia de apertura y cierre","Presentación de hallazgos","Registro de opiniones divergentes"],"p":"Revisión de actas (u observación directa): confirmar que se presentaron hallazgos y que las divergencias se resolvieron o registraron.","r":"Hallazgos impugnados por falta de acuerdo; conflictos con el auditado.","k":["Plan de auditoría","Hallazgos"],"s":"reunión de apertura reunión de cierre"},{"id":"19011-6.4.7","n":"19011","num":"6.4.7 / A.5 / A.17","t":"Recopilación y verificación de la información","o":"Obtener evidencia objetiva, pertinente y verificable mediante entrevistas, observación y revisión documental.","e":["Papeles de trabajo con fuente, fecha y referencia","Notas de entrevistas","Copias o capturas de registros revisados"],"p":"Aplicar entrevista, observación, revisión documental y re-ejecución; validar la evidencia por triangulación de fuentes.","r":"Evidencia no verificable que invalida las conclusiones de la auditoría.","k":["Evidencia de auditoría"],"s":"evidencia objetiva entrevista observación papeles de trabajo triangulación técnicas"},{"id":"19011-A.6","n":"19011","num":"Anexo A.6","t":"Muestreo","o":"Seleccionar una muestra representativa (por juicio o estadística) cuando no es práctico examinar toda la población.","e":["Definición de población y criterios de selección","Tamaño de muestra y método justificado","Registro de elementos seleccionados"],"p":"Re-ejecutar la selección: verificar representatividad de la muestra y que el riesgo de muestreo se declara en el informe.","r":"Conclusiones no extrapolables; errores sistémicos no detectados.","k":["Muestreo","Evidencia de auditoría"],"s":"muestra estadístico por juicio población riesgo de muestreo"},{"id":"19011-6.4.8","n":"19011","num":"6.4.8 / A.18","t":"Generación de hallazgos de auditoría","o":"Evaluar la evidencia frente a los criterios para clasificar conformidades, no conformidades y oportunidades de mejora.","e":["Hallazgo con criterio, evidencia y declaración del incumplimiento","Clasificación (mayor / menor / OM)","Aceptación del auditado"],"p":"Revisión de calidad: cada no conformidad debe citar el numeral, la evidencia objetiva y el requisito incumplido.","r":"Hallazgos ambiguos que no permiten una acción correctiva eficaz.","k":["Hallazgos","No conformidad"],"s":"no conformidad mayor menor oportunidad de mejora om redacción"},{"id":"19011-6.5","n":"19011","num":"6.4.9 / 6.5","t":"Conclusiones e informe de auditoría","o":"Asegurar un informe completo, preciso y oportuno que comunique hallazgos, conclusiones y grado de cumplimiento de los criterios.","e":["Informe con objetivos, alcance, criterios, equipo, fechas, hallazgos y conclusiones","Aprobación y lista de distribución","Controles de confidencialidad"],"p":"Inspeccionar el informe frente al contenido mínimo de 6.5.1; verificar distribución oportuna y confidencial.","r":"Dirección mal informada; uso indebido de información confidencial.","k":["Informe de auditoría","Hallazgos"],"s":"informe conclusiones reporte"},{"id":"19011-6.7","n":"19011","num":"6.6 / 6.7","t":"Finalización y seguimiento de la auditoría","o":"Asegurar que las correcciones y acciones correctivas acordadas se implementan y se verifica su eficacia.","e":["Plan de acción del auditado con plazos","Evidencia de verificación de eficacia","Registro de cierre de hallazgos"],"p":"Verificación de seguimiento (follow-up) en sitio o documental de las acciones; comprobar que eliminaron la causa.","r":"Hallazgos que permanecen abiertos o reaparecen en la siguiente auditoría.","k":["Acción correctiva","Hallazgos"],"s":"seguimiento follow up cierre"},{"id":"19011-7","n":"19011","num":"Cláusula 7","t":"Competencia y evaluación de los auditores","o":"Asegurar auditores con comportamiento personal, conocimientos (norma, sector, técnicas) y habilidades adecuados, evaluados periódicamente.","e":["Criterios de competencia definidos","Registros de formación y experiencia en auditoría","Evaluaciones de desempeño de auditores","Plan de desarrollo profesional"],"p":"Comparar el perfil de los auditores asignados contra los criterios definidos y las evidencias de evaluación.","r":"Auditorías superficiales por auditores sin conocimiento técnico del proceso.","k":["Competencia del auditor","Competencia"],"s":"auditor líder perfil del auditor evaluación de auditores comportamiento"},{"id":"19011-A.16","n":"19011","num":"Anexo A.16 / A.1","t":"Auditoría de actividades y ubicaciones virtuales (remota)","o":"Asegurar que las auditorías remotas con TIC son viables, seguras y producen evidencia auténtica y confiable.","e":["Evaluación de viabilidad y riesgos de TIC","Acuerdo sobre herramientas, seguridad y confidencialidad","Autorización de grabaciones / capturas","Plan de contingencia de conectividad"],"p":"Verificar que se evaluaron riesgos de TIC (conectividad, autenticidad de la evidencia) y que se acordó con el auditado antes de iniciar.","r":"Evidencia manipulada o incompleta; fuga de información por canales inseguros.","k":["Auditoría remota"],"s":"virtual remota videoconferencia tic teams zoom en línea"}]}</script>
+<script type="application/json" id="j90003">{"norma":{"id":"90003","nombre":"ISO/IEC 90003:2018","desc":"Ingeniería de software — Aplicación de ISO 9001 al software"},"keywords":["Ciclo de vida del software","Gestión de configuración","Control de versiones","Pruebas de software","Verificación y validación","Software de terceros","Mantenimiento de software","Métricas de software"],"fichas":[{"id":"90003-8.1","n":"90003","num":"Guía a 8.1","t":"Planificación del ciclo de vida del software","o":"Definir un modelo de ciclo de vida (cascada, iterativo, ágil) con actividades, entregables y controles de calidad adaptados al proyecto.","e":["Plan de desarrollo / proyecto de software","Modelo de ciclo de vida documentado","Backlog, cronograma o definición de \"hecho\""],"p":"Revisión del plan y walkthrough de un proyecto o sprint verificando que se ejecutaron las actividades y controles previstos.","r":"Desarrollo caótico, retrasos y entregables incompletos.","k":["Ciclo de vida del software"],"s":"sdlc scrum ágil agile cascada sprint plan de proyecto"},{"id":"90003-8.2","n":"90003","num":"Guía a 8.2 / 8.3.3","t":"Requisitos del software","o":"Asegurar requisitos funcionales y no funcionales claros, aprobados por el cliente y trazables hasta diseño, código y pruebas.","e":["Especificación de requisitos (SRS) o historias de usuario con criterios de aceptación","Requisitos no funcionales (seguridad, rendimiento)","Matriz de trazabilidad de requisitos"],"p":"Muestrear requisitos y rastrearlos hasta diseño, código y casos de prueba en la matriz de trazabilidad.","r":"Software que no satisface al cliente; requisitos ambiguos que generan retrabajo.","k":["Requisitos del cliente","Ciclo de vida del software","Trazabilidad"],"s":"srs historias de usuario requerimientos no funcionales criterios de aceptación"},{"id":"90003-8.3.4","n":"90003","num":"Guía a 8.3.4","t":"Verificación y validación del software","o":"Asegurar que el software cumple las especificaciones (verificación) y satisface el uso previsto por el cliente (validación).","e":["Registros de revisión de código por pares","Revisiones técnicas de diseño","Actas de pruebas de aceptación de usuario (UAT) firmadas"],"p":"Inspección de evidencias de revisión por pares y actas UAT sobre una muestra de entregas.","r":"Defectos de diseño detectados en producción por el cliente.","k":["Verificación y validación","Diseño y desarrollo","Pruebas de software"],"s":"uat code review revisión de código pares aceptación"},{"id":"90003-pruebas","n":"90003","num":"Guía a 8.3.4 / 8.6","t":"Pruebas de software","o":"Garantizar pruebas planificadas (unitarias, integración, sistema, regresión) cuyos resultados respaldan la decisión de liberar.","e":["Plan y casos de prueba","Resultados de ejecución y cobertura","Reportes del pipeline de integración continua (CI)"],"p":"Re-ejecutar una muestra de casos de prueba en el ambiente de pruebas (CAATs) y comparar con los resultados reportados.","r":"Liberación de software con defectos críticos.","k":["Pruebas de software"],"s":"testing qa casos de prueba regresión unitarias integración cobertura ci"},{"id":"90003-8.5.2","n":"90003","num":"Guía a 8.5.2","t":"Gestión de la configuración","o":"Identificar, controlar y registrar el estado de los elementos de configuración (código, documentos, librerías, entornos) y sus líneas base.","e":["Plan de gestión de configuración","Lista de elementos de configuración (CI)","Líneas base aprobadas","Informes de auditoría de configuración"],"p":"Auditoría de configuración: comparar la versión desplegada en producción contra la línea base aprobada.","r":"Despliegue de versiones incorrectas; imposibilidad de reconstruir una versión entregada.","k":["Gestión de configuración","Trazabilidad"],"s":"scm línea base baseline elementos de configuración"},{"id":"90003-7.5.3","n":"90003","num":"Guía a 7.5.3 / 8.5.6","t":"Control de versiones y de cambios en el código","o":"Asegurar que todo cambio de código está versionado, revisado, autorizado y asociado a una solicitud de cambio.","e":["Repositorio (Git) con historial completo","Política de ramas y pull requests aprobados","Permisos de escritura restringidos a la rama principal","Solicitudes de cambio (RFC)"],"p":"CAAT: extraer el log del repositorio y verificar que cada commit en la rama principal tiene revisión aprobada y ticket asociado.","r":"Cambios no autorizados o código malicioso en producción.","k":["Control de versiones","Planificación de cambios"],"s":"git github gitlab commit pull request rama branch merge rfc"},{"id":"90003-8.4","n":"90003","num":"Guía a 8.4","t":"Software de terceros, componentes y desarrollo subcontratado","o":"Controlar software comercial (COTS), componentes open source, librerías y desarrollos tercerizados incorporados al producto.","e":["Inventario de componentes (SBOM)","Registro de licencias","Evaluación de proveedores de desarrollo","Pruebas de aceptación de componentes"],"p":"Comparar el SBOM con las dependencias reales del build mediante herramienta de análisis de composición (SCA).","r":"Vulnerabilidades heredadas e incumplimiento de licencias.","k":["Software de terceros","Proveedores externos"],"s":"cots open source código abierto librerías dependencias sbom licencias subcontratación"},{"id":"90003-8.6","n":"90003","num":"Guía a 8.6","t":"Liberación del software (release)","o":"Asegurar que el paso a producción ocurre solo con pruebas superadas, aprobación formal y plan de reversión.","e":["Notas de versión (release notes)","Checklist de release","Aprobación del paso a producción (CAB)","Plan de rollback"],"p":"Muestrear despliegues y verificar aprobación previa, pruebas superadas y separación de ambientes.","r":"Caídas en producción sin capacidad de revertir.","k":["Liberación","Control de versiones"],"s":"release despliegue deploy paso a producción rollback cab"},{"id":"90003-8.7","n":"90003","num":"Guía a 8.7 / 10.2","t":"Gestión de defectos del software","o":"Asegurar que los defectos se registran, clasifican por severidad, corrigen y verifican con pruebas de regresión.","e":["Herramienta de incidencias (p. ej. Jira) con severidad y estado","Análisis de causa raíz de defectos críticos","Evidencia de prueba de regresión al cierre"],"p":"Revisión analítica del backlog de defectos (antigüedad, severidad) y muestreo de cierres verificando la prueba de regresión.","r":"Defectos conocidos entregados al cliente sin control.","k":["Salidas no conformes","No conformidad","Pruebas de software"],"s":"bug bugs errores incidencias defectos jira severidad"},{"id":"90003-8.5.5","n":"90003","num":"Guía a 8.5.5","t":"Mantenimiento del software (actividades posteriores a la entrega)","o":"Asegurar mantenimiento correctivo, adaptativo y perfectivo controlado, con acuerdos de soporte y análisis de impacto.","e":["Plan de mantenimiento y SLA de soporte","Tickets de mantenimiento clasificados","Análisis de impacto de cada cambio"],"p":"Muestrear tickets de mantenimiento: verificar cumplimiento del SLA y que el cambio pasó por gestión de configuración.","r":"Degradación y obsolescencia del software; incumplimiento de SLA.","k":["Mantenimiento de software","Gestión de configuración"],"s":"soporte posventa sla correctivo adaptativo perfectivo"},{"id":"90003-9.1","n":"90003","num":"Guía a 9.1","t":"Métricas de producto y proceso de software","o":"Garantizar que la calidad del software se mide objetivamente con métricas definidas y analizadas.","e":["Métricas definidas (densidad de defectos, cobertura, MTTR, velocidad)","Tableros de calidad (p. ej. SonarQube)","Análisis de tendencias"],"p":"Re-ejecución: recalcular una métrica desde la herramienta fuente y compararla con el reporte presentado.","r":"Calidad del software sin control objetivo; decisiones sin datos.","k":["Métricas de software","Indicadores"],"s":"métricas medición densidad de defectos mttr sonarqube deuda técnica"},{"id":"90003-7.1","n":"90003","num":"Guía a 7.1.3 / 7.1.5","t":"Herramientas y entornos de desarrollo y prueba","o":"Asegurar herramientas validadas (IDE, CI/CD, automatización de pruebas) y ambientes separados de desarrollo, pruebas y producción.","e":["Inventario de herramientas y versiones","Validación de herramientas de prueba automatizada","Segregación de ambientes y de accesos"],"p":"Inspección de la configuración de ambientes y del pipeline CI/CD; verificar segregación de accesos a producción.","r":"Resultados de prueba no confiables; contaminación del ambiente de producción.","k":["Infraestructura","Pruebas de software"],"s":"ci cd pipeline devops ambientes entornos ide herramientas"}]}</script>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var nc = function (c) { var n = c.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); return n.length === 1 ? n : c.toLowerCase(); };
+  var norm = function (s) { return Array.from(String(s)).map(nc).join(""); };
+  var tokenize = function (q) { return norm(q).split(/[\s,;]+/).filter(Boolean); };
+
+  /* ---------- Carga de los 3 JSON ---------- */
+  var ORDER = ["9001", "19011", "90003"];
+  var SHORT = { "9001": "ISO 9001", "19011": "ISO 19011", "90003": "ISO/IEC 90003" };
+  var COLOR = { "9001": "var(--c1)", "19011": "var(--c2)", "90003": "var(--c3)" };
+  var RGB = { "9001": "77,163,255", "19011": "53,214,160", "90003": "255,180,84" };
+  var GCLS = { "9001": "g1", "19011": "g2", "90003": "g3" };
+  var NORMAS = {}, FICHAS = [], KW = [], KWG = {};
+  ORDER.forEach(function (id) {
+    var d = JSON.parse($("#j" + id).textContent);
+    NORMAS[id] = d.norma;
+    d.keywords.forEach(function (k) { KW.push({ k: k, g: id }); KWG[k] = id; });
+    d.fichas.forEach(function (f) { FICHAS.push(f); });
+  });
+
+  /* ---------- Enriquecimiento analítico ---------- */
+  var CAPN = {
+    "9001": { 4: "Contexto", 5: "Liderazgo", 6: "Planificación", 7: "Apoyo", 8: "Operación", 9: "Evaluación del desempeño", 10: "Mejora" },
+    "19011": { 4: "Principios", 5: "Programa de auditoría", 6: "Realización de la auditoría", 7: "Competencia de auditores", A: "Anexo A (guía)" },
+    "90003": { 7: "Apoyo", 8: "Operación", 9: "Evaluación del desempeño" }
+  };
+  function chapOf(f) {
+    var m;
+    if (f.n === "19011") { if (/^Anexo/.test(f.num)) return "A"; m = f.num.match(/(\d+)/); return m ? m[1] : "A"; }
+    if (f.n === "90003") { m = f.num.match(/(\d+)\./); return m ? m[1] : "8"; }
+    m = f.num.match(/(\d+)/); return m[1];
+  }
+  var TEC = [
+    { id: "Inspección documental", re: /inspeccion|inspeccionar|documental|revision de|revisar|revision del|comparar/, tip: "Revisión de documentos y registros para comprobar que existen, están vigentes y son coherentes." },
+    { id: "Indagación / entrevista", re: /indagacion|entrevista|preguntar/, tip: "Preguntas dirigidas a los responsables para obtener explicaciones y contrastarlas con otra evidencia." },
+    { id: "Observación", re: /observacion|recorrido|walkthrough|observar/, tip: "Presenciar en sitio la ejecución real de una actividad, instalación o proceso." },
+    { id: "Re-ejecución", re: /re-ejecu|reejecu|recalcular/, tip: "El auditor repite un cálculo o procedimiento para comprobar el resultado reportado." },
+    { id: "Muestreo", re: /muestre|muestra/, tip: "Selección representativa de casos de una población para concluir sobre el total." },
+    { id: "Rastreo / trazabilidad", re: /rastre|trazabilidad/, tip: "Seguir un requisito, producto o transacción de punta a punta (hacia adelante o hacia atrás)." },
+    { id: "Analítica / CAAT", re: /caat|analitic|extraer el log|\bsca\b|herramienta de analisis/, tip: "Procedimientos analíticos o herramientas asistidas por computador sobre los datos fuente." }
+  ];
+  var RIE = [
+    { id: "Legal / regulatorio", re: /legal|sancion|reglament|licencia|contractual|penalidad|normativ/, tip: "Incumplimiento de leyes, contratos o licencias; sanciones y responsabilidad legal." },
+    { id: "Cliente / reputación", re: /cliente|reclamo|contrato|credibilidad|reputacion|quejas/, tip: "Pérdida de clientes, reclamos o deterioro de la confianza en la organización." },
+    { id: "Calidad del producto o servicio", re: /producto|servicio|defecto|no conform|insumo|entrega|salidas/, tip: "Salidas que no cumplen requisitos y llegan al cliente o generan reprocesos." },
+    { id: "Seguridad e integridad de la información", re: /acceso|datos|informacion|confidencial|malicios|alteracion|manipulad|evidencia/, tip: "Pérdida, alteración o acceso no autorizado a información y registros." },
+    { id: "Estratégico / gobierno", re: /direccion|estrateg|decision|objetivos|metas|desalineado|politica|responsabilidad|competitiv/, tip: "Decisiones sin sustento, sistema desalineado del negocio o sin respaldo directivo." },
+    { id: "Operativo / continuidad", re: /falla|caida|interrump|retraso|desorganiz|caotic|estanc|obsolesc|recurrencia|reproceso|variabilidad|perdida/, tip: "Interrupciones, fallas recurrentes o degradación de la operación." }
+  ];
+  var TECMAP = {}; TEC.forEach(function (t) { TECMAP[t.id] = t; });
+  var RIEMAP = {}; RIE.forEach(function (t) { RIEMAP[t.id] = t; });
+
+  FICHAS.forEach(function (f) {
+    f.ch = chapOf(f);
+    f.capkey = f.n + "|" + f.ch;
+    var p = norm(f.p), r = norm(f.r);
+    f.tec = TEC.filter(function (t) { return t.re.test(p); }).map(function (t) { return t.id; });
+    if (!f.tec.length) f.tec = ["Inspección documental"];
+    f.rie = RIE.filter(function (t) { return t.re.test(r); }).map(function (t) { return t.id; });
+    if (!f.rie.length) f.rie = ["Operativo / continuidad"];
+    f.hay = norm([NORMAS[f.n].nombre, "iso " + f.n, f.num, f.t, f.o, f.e.join(" "), f.p, f.r, f.k.join(" "), f.s || ""].join(" | "));
+    f.numn = norm(f.num); f.titn = norm(f.t); f.kwn = norm(f.k.join(" | "));
+  });
+  var KWCOUNT = {}; FICHAS.forEach(function (f) { f.k.forEach(function (k) { KWCOUNT[k] = (KWCOUNT[k] || 0) + 1; }); });
+
+  /* ---------- Estado y filtros ---------- */
+  var st = { q: "", norma: null, kw: null, tec: null, rie: null, cap: null, lim: 12 };
+  var tokens = [];
+  function pass(f, skip) {
+    skip = skip || [];
+    if (skip.indexOf("norma") < 0 && st.norma && f.n !== st.norma) return false;
+    if (skip.indexOf("kw") < 0 && st.kw && f.k.indexOf(st.kw) < 0) return false;
+    if (skip.indexOf("tec") < 0 && st.tec && f.tec.indexOf(st.tec) < 0) return false;
+    if (skip.indexOf("rie") < 0 && st.rie && f.rie.indexOf(st.rie) < 0) return false;
+    if (skip.indexOf("cap") < 0 && st.cap && f.capkey !== st.cap) return false;
+    for (var i = 0; i < tokens.length; i++) if (f.hay.indexOf(tokens[i]) < 0) return false;
+    return true;
+  }
+  function toggle(key, val) {
+    st[key] = st[key] === val ? null : val;
+    if (key === "cap" && st.cap) st.norma = null;
+    if (key === "norma" && st.cap && st.cap.split("|")[0] !== st.norma) st.cap = null;
+    st.lim = 12; render();
+  }
+  function clearAll() { st.q = ""; st.norma = st.kw = st.tec = st.rie = st.cap = null; st.lim = 12; $("#q").value = ""; render(); }
+
+  /* ---------- Resaltado ---------- */
+  function hl(text) {
+    var src = String(text);
+    if (!tokens.length) return esc(src);
+    var n = norm(src), rg = [];
+    tokens.forEach(function (t) {
+      if (t.length < 2 && !/\d/.test(t)) return;
+      var from = 0, i;
+      while ((i = n.indexOf(t, from)) !== -1) { rg.push([i, i + t.length]); from = i + t.length; }
+    });
+    if (!rg.length) return esc(src);
+    rg.sort(function (a, b) { return a[0] - b[0]; });
+    var m = [rg[0]];
+    for (var j = 1; j < rg.length; j++) { var l = m[m.length - 1]; if (rg[j][0] <= l[1]) l[1] = Math.max(l[1], rg[j][1]); else m.push(rg[j]); }
+    var out = "", pos = 0;
+    m.forEach(function (r) { out += esc(src.slice(pos, r[0])) + "<mark>" + esc(src.slice(r[0], r[1])) + "</mark>"; pos = r[1]; });
+    return out + esc(src.slice(pos));
+  }
+
+  /* ---------- Render ---------- */
+  function fmt(n) { return String(n); }
+  function renderChips() {
+    var c = [];
+    function chip(label, val, key) { c.push('<span class="chip"><i>' + label + ':</i> ' + esc(val) + '<button type="button" data-clear="' + key + '" aria-label="Quitar filtro ' + esc(label) + '">×</button></span>'); }
+    if (st.norma) chip("Norma", NORMAS[st.norma].nombre, "norma");
+    if (st.cap) { var p = st.cap.split("|"); chip("Capítulo", SHORT[p[0]] + " · " + p[1] + ". " + CAPN[p[0]][p[1]], "cap"); }
+    if (st.kw) chip("Palabra clave", st.kw, "kw");
+    if (st.tec) chip("Técnica", st.tec, "tec");
+    if (st.rie) chip("Riesgo", st.rie, "rie");
+    if (st.q.trim()) chip("Búsqueda", st.q.trim(), "q");
+    $("#chips").innerHTML = c.length ? c.join("") + '<button type="button" class="clear-all" data-clearall="1">Limpiar todo</button>' : '<span class="hint">Sin filtros activos · mostrando toda la base</span>';
+  }
+
+  function renderKpis(vis) {
+    var ev = 0, tecs = {}, kws = {};
+    vis.forEach(function (f) { ev += f.e.length; f.tec.forEach(function (t) { tecs[t] = 1; }); f.k.forEach(function (k) { kws[k] = 1; }); });
+    var complete = FICHAS.filter(function (f) { return f.o && f.e.length && f.p && f.r && f.num; }).length;
+    var K = [
+      { l: "Fichas en vista", v: vis.length, s: "de " + FICHAS.length, d: "Tarjetas que cumplen los filtros actuales.", c: "var(--c1)", tip: "<b>Fichas en vista</b><br>Resultado del cruce de búsqueda y filtros activos." },
+      { l: "Palabras clave activas", v: Object.keys(kws).length, s: "de " + KW.length, d: "Términos con al menos una ficha.", c: "var(--c2)", tip: "<b>Palabras clave</b><br>El rango permitido por la guía es de 15 a 50; el índice tiene " + KW.length + "." },
+      { l: "Evidencias a solicitar", v: ev, s: "ítems", d: "Documentos, registros y logs listados.", c: "var(--c3)", tip: "<b>Evidencia esperada</b><br>Suma de viñetas de evidencia de las fichas visibles: la lista de pedido del auditor." },
+      { l: "Técnicas aplicables", v: Object.keys(tecs).length, s: "de " + TEC.length, d: "Tipos de prueba distintos recomendados.", c: "var(--hot)", tip: "<b>Técnicas de auditoría</b><br>Inspección, indagación, observación, re-ejecución, muestreo, rastreo y analítica/CAAT." },
+      { l: "Completitud de fichas", v: Math.round(complete / FICHAS.length * 100) + "%", s: "5 de 5 campos", d: complete + " de " + FICHAS.length + " fichas completas.", c: "var(--risk)", tip: "<b>Estructura obligatoria</b><br>Norma/numeral, objetivo, evidencia, prueba y riesgo. La guía exige mínimo 3 de 5." }
+    ];
+    $("#kpis").innerHTML = K.map(function (k) {
+      return '<div class="kpi" style="--kc:' + k.c + '" data-tip="' + esc(k.tip) + '" tabindex="0"><div class="l">' + k.l + '</div><div class="v">' + k.v + '<small>' + k.s + '</small></div><div class="d">' + k.d + '</div></div>';
+    }).join("");
+  }
+
+  function renderDonut() {
+    var counts = ORDER.map(function (n) { return FICHAS.filter(function (f) { return f.n === n && pass(f, ["norma", "cap"]); }).length; });
+    var total = counts.reduce(function (a, b) { return a + b; }, 0);
+    var off = 0, segs = "";
+    ORDER.forEach(function (n, i) {
+      var pct = total ? counts[i] / total * 100 : 0;
+      if (pct > 0) {
+        var dim = st.norma && st.norma !== n ? ' style="opacity:.28"' : "";
+        var tip = "<b>" + esc(NORMAS[n].nombre) + "</b><br>" + esc(NORMAS[n].desc) + "<br>" + counts[i] + " fichas (" + Math.round(pct) + "%)";
+        segs += '<circle class="seg" cx="21" cy="21" r="15.9155" stroke="' + { "9001": "#4da3ff", "19011": "#35d6a0", "90003": "#ffb454" }[n] + '" stroke-dasharray="' + Math.max(pct - .6, 0.01) + " " + (100 - pct + .6) + '" stroke-dashoffset="' + (25 - off) + '" data-norma="' + n + '" data-tip="' + esc(tip) + '"' + dim + "/>";
+      }
+      off += pct;
+    });
+    var svg = '<svg class="donut" viewBox="0 0 42 42" role="img" aria-label="Fichas por norma"><circle cx="21" cy="21" r="15.9155" fill="none" stroke="#0e141d" stroke-width="6.2"/>' + segs +
+      '<text x="21" y="21.6" font-size="8" font-weight="700">' + total + '</text><text x="21" y="26.6" font-size="2.9" style="fill:var(--ink-3)">FICHAS</text></svg>';
+    var lg = ORDER.map(function (n, i) {
+      var pct = total ? Math.round(counts[i] / total * 100) : 0;
+      return '<button type="button" class="lg" data-norma="' + n + '" aria-pressed="' + (st.norma === n) + '" data-tip="' + esc("<b>" + NORMAS[n].nombre + "</b><br>" + NORMAS[n].desc) + '"><span class="dot" style="background:' + COLOR[n] + '"></span><span class="nm">' + SHORT[n] + "<small>" + esc(NORMAS[n].desc.split(" — ")[0]) + '</small></span><span class="ct">' + counts[i] + " · " + pct + "%</span></button>";
+    }).join("");
+    $("#donut").innerHTML = svg + '<div class="legend">' + lg + "</div>";
+  }
+
+  function renderCaps() {
+    var rows = [], max = 1;
+    ORDER.forEach(function (n) {
+      Object.keys(CAPN[n]).forEach(function (ch) {
+        var key = n + "|" + ch;
+        var c = FICHAS.filter(function (f) { return f.capkey === key && pass(f, ["cap", "norma"]); }).length;
+        var cn = st.norma && st.norma !== n ? 0 : c;
+        max = Math.max(max, cn);
+        rows.push({ n: n, ch: ch, key: key, c: cn });
+      });
+    });
+    var html = "", last = "";
+    rows.forEach(function (r) {
+      if (r.n !== last) { html += '<div class="bgrp">' + esc(NORMAS[r.n].nombre) + "</div>"; last = r.n; }
+      var label = (r.ch === "A" ? "" : r.ch + ". ") + CAPN[r.n][r.ch];
+      var tip = "<b>" + esc(SHORT[r.n] + " · " + label) + "</b><br>" + r.c + " ficha" + (r.c === 1 ? "" : "s") + (r.c ? "<br><small>Clic para ver solo estas fichas</small>" : "<br><small>Sin fichas con los filtros actuales</small>");
+      html += '<button type="button" class="bar' + (r.c ? "" : " zero") + '" data-cap="' + r.key + '" aria-pressed="' + (st.cap === r.key) + '" data-tip="' + esc(tip) + '"><span class="bl">' + esc(label) + '</span><span class="bt"><i style="width:' + (r.c / max * 100) + "%;background:" + COLOR[r.n] + '"></i></span><span class="bv">' + r.c + "</span></button>";
+    });
+    $("#caps").innerHTML = html;
+  }
+
+  function renderHeat() {
+    var m = {}, max = 1, tot = {};
+    TEC.forEach(function (t) { m[t.id] = {}; tot[t.id] = 0; ORDER.forEach(function (n) { m[t.id][n] = 0; }); });
+    FICHAS.forEach(function (f) { if (!pass(f, ["tec", "norma", "cap"])) return; f.tec.forEach(function (t) { m[t][f.n]++; tot[t]++; }); });
+    TEC.forEach(function (t) { ORDER.forEach(function (n) { max = Math.max(max, m[t.id][n]); }); });
+    var h = '<span></span>' + ORDER.map(function (n) { return '<button type="button" class="hh" data-norma="' + n + '" aria-pressed="' + (st.norma === n) + '" data-tip="' + esc("<b>" + NORMAS[n].nombre + "</b><br>Clic para filtrar la norma") + '">' + SHORT[n] + "</button>"; }).join("") + '<span class="hh">Total</span>';
+    TEC.forEach(function (t) {
+      h += '<button type="button" class="hr" data-tec="' + esc(t.id) + '" aria-pressed="' + (st.tec === t.id) + '" data-tip="' + esc("<b>" + t.id + "</b><br>" + t.tip) + '">' + esc(t.id) + "</button>";
+      ORDER.forEach(function (n) {
+        var v = m[t.id][n];
+        h += '<button type="button" class="hc' + (v ? "" : " zero") + '" data-tec="' + esc(t.id) + '" data-hn="' + n + '" aria-pressed="' + (st.tec === t.id && st.norma === n) + '" style="--hc:' + RGB[n] + ";--a:" + (v / max).toFixed(2) + '" data-tip="' + esc("<b>" + t.id + "</b> en " + SHORT[n] + "<br>" + v + " ficha" + (v === 1 ? "" : "s") + " la recomiendan") + '">' + v + "</button>";
+      });
+      h += '<span class="ht">' + tot[t.id] + "</span>";
+    });
+    $("#heat").innerHTML = h;
+  }
+
+  function renderRisks() {
+    var c = {}, max = 1;
+    RIE.forEach(function (r) { c[r.id] = 0; });
+    FICHAS.forEach(function (f) { if (pass(f, ["rie"])) f.rie.forEach(function (r) { c[r]++; }); });
+    RIE.forEach(function (r) { max = Math.max(max, c[r.id]); });
+    $("#risks").innerHTML = RIE.map(function (r) {
+      var v = c[r.id];
+      return '<button type="button" class="bar' + (v ? "" : " zero") + '" data-rie="' + esc(r.id) + '" aria-pressed="' + (st.rie === r.id) + '" data-tip="' + esc("<b>" + r.id + "</b><br>" + r.tip + "<br>" + v + " fichas") + '"><span class="bl">' + esc(r.id) + '</span><span class="bt"><i style="width:' + (v / max * 100) + '%;background:var(--risk)"></i></span><span class="bv">' + v + "</span></button>";
+    }).join("");
+  }
+
+  function renderCloud() {
+    var cnt = {}, max = 1;
+    KW.forEach(function (x) { cnt[x.k] = 0; });
+    FICHAS.forEach(function (f) { if (pass(f, ["kw"])) f.k.forEach(function (k) { cnt[k]++; }); });
+    KW.forEach(function (x) { max = Math.max(max, KWCOUNT[x.k]); });
+    $("#cloud").innerHTML = KW.map(function (x) {
+      var w = (KWCOUNT[x.k] / max).toFixed(2), v = cnt[x.k];
+      var tip = "<b>" + esc(x.k) + "</b><br>" + v + " ficha" + (v === 1 ? "" : "s") + " con los filtros actuales<br><small>" + KWCOUNT[x.k] + " en total · " + esc(SHORT[x.g]) + "</small>";
+      return '<button type="button" class="kw ' + GCLS[x.g] + (v ? "" : " zero") + '" style="--w:' + w + '" data-kw="' + esc(x.k) + '" aria-pressed="' + (st.kw === x.k) + '" data-tip="' + esc(tip) + '">' + esc(x.k) + '<span class="n">' + v + "</span></button>";
+    }).join("");
+  }
+
+  var FDEF = [
+    "Identificación exacta del apartado dentro del marco asignado.",
+    "Qué busca garantizar, prevenir o proteger este punto de control.",
+    "Documentos, registros, configuraciones o logs que el auditor debe solicitar.",
+    "Procedimiento concreto de auditoría a ejecutar.",
+    "Impacto o vulnerabilidad que surge si el control falla o no existe."
+  ];
+  var FNAME = ["Norma / Numeral / Apartado", "Objetivo de control", "Evidencia esperada en auditoría", "Prueba / Técnica recomendada", "Riesgo asociado"];
+  function dt(i) { return '<dt data-tip="' + esc("<b>" + FNAME[i] + "</b><br>" + FDEF[i]) + '" tabindex="0">' + FNAME[i] + "</dt>"; }
+
+  function card(f) {
+    var N = NORMAS[f.n];
+    var capLabel = (f.ch === "A" ? "" : f.ch + ". ") + CAPN[f.n][f.ch];
+    return '<article class="card" style="--nc:' + COLOR[f.n] + '">' +
+      '<div class="ch"><div class="cm"><span class="badge" data-tip="' + esc("<b>" + N.nombre + "</b><br>" + N.desc + "<br><small>Capítulo: " + capLabel + "</small>") + '">' + esc(N.nombre) + '</span><span class="num">' + hl(f.num) + "</span></div><h3>" + hl(f.t) + "</h3></div>" +
+      '<dl class="fl">' +
+      '<div class="f"><span class="ix">1</span>' + dt(0) + "<dd>" + esc(N.nombre) + " — " + hl(f.num) + "</dd></div>" +
+      '<div class="f"><span class="ix">2</span>' + dt(1) + "<dd>" + hl(f.o) + "</dd></div>" +
+      '<div class="f"><span class="ix">3</span>' + dt(2) + "<dd><ul>" + f.e.map(function (x) { return "<li>" + hl(x) + "</li>"; }).join("") + "</ul></dd></div>" +
+      '<div class="f"><span class="ix">4</span>' + dt(3) + "<dd>" + hl(f.p) + "</dd></div>" +
+      '<div class="f rk"><span class="ix">5</span>' + dt(4) + "<dd>" + hl(f.r) + "</dd></div></dl>" +
+      '<div class="cf">' +
+      f.k.map(function (k) { return '<button type="button" class="kw ' + GCLS[KWG[k]] + '" style="--w:0" data-kw="' + esc(k) + '" data-tip="' + esc("<b>" + k + "</b><br>" + KWCOUNT[k] + " fichas enlazan esta palabra clave") + '">' + esc(k) + "</button>"; }).join("") +
+      f.tec.map(function (t) { return '<button type="button" class="tag t" data-tec="' + esc(t) + '" data-tip="' + esc("<b>" + t + "</b><br>" + TECMAP[t].tip) + '">⚙ ' + esc(t) + "</button>"; }).join("") +
+      f.rie.map(function (t) { return '<button type="button" class="tag r" data-rie="' + esc(t) + '" data-tip="' + esc("<b>" + t + "</b><br>" + RIEMAP[t].tip) + '">⚠ ' + esc(t) + "</button>"; }).join("") +
+      "</div></article>";
+  }
+
+  function renderResults(vis) {
+    var list = vis.slice();
+    if (tokens.length) {
+      var phrase = norm(st.q.trim());
+      list = list.map(function (f) {
+        var s = 0;
+        if (f.numn === phrase || f.numn.split(/\s*\/\s*/).indexOf(phrase) >= 0) s += 100;
+        if (f.kwn.indexOf(phrase) >= 0) s += 40;
+        if (f.titn.indexOf(phrase) >= 0) s += 30;
+        tokens.forEach(function (t) { if (f.titn.indexOf(t) >= 0) s += 5; if (f.kwn.indexOf(t) >= 0) s += 4; if (f.numn.indexOf(t) >= 0) s += 6; });
+        return { f: f, s: s };
+      }).sort(function (a, b) { return b.s - a.s; }).map(function (x) { return x.f; });
+    }
+    $("#rcount").textContent = vis.length + " de " + FICHAS.length + " fichas";
+    if (!list.length) {
+      var sug = ["Auditoría interna", "Acción correctiva", "Muestreo", "Gestión de configuración", "Proveedores externos", "Hallazgos"];
+      $("#results").innerHTML = '<div class="empty"><h3>Sin resultados con estos filtros</h3><p>Prueba otro término o un numeral (ej. <b>9.2</b>, <b>8.7</b>), o limpia los filtros.</p><p><button type="button" class="clear-all" data-clearall="1">Limpiar todo</button></p><div class="cloud" style="justify-content:center">' +
+        sug.map(function (k) { return '<button type="button" class="kw ' + GCLS[KWG[k]] + '" style="--w:0" data-kw="' + esc(k) + '">' + esc(k) + "</button>"; }).join("") + "</div></div>";
+      $("#more").hidden = true; return;
+    }
+    $("#results").innerHTML = list.slice(0, st.lim).map(card).join("");
+    $("#more").hidden = list.length <= st.lim;
+    $("#more").textContent = "Mostrar más fichas (" + (list.length - st.lim) + " restantes)";
+  }
+
+  function render() {
+    tokens = tokenize(st.q);
+    var vis = FICHAS.filter(function (f) { return pass(f); });
+    renderChips(); renderKpis(vis); renderDonut(); renderCaps(); renderHeat(); renderRisks(); renderCloud(); renderResults(vis);
+    hideTip();
+  }
+
+  /* ---------- Tooltip ---------- */
+  var tip = $("#tip"), tipTimer = null;
+  function showTip(el, x, y) {
+    tip.innerHTML = el.getAttribute("data-tip"); tip.hidden = false;
+    var w = tip.offsetWidth, h = tip.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
+    var left = Math.min(Math.max(8, x + 14), vw - w - 8);
+    var top = y + 18; if (top + h > vh - 8) top = Math.max(8, y - h - 14);
+    tip.style.left = left + "px"; tip.style.top = top + "px";
+  }
+  function hideTip() { tip.hidden = true; clearTimeout(tipTimer); }
+  document.addEventListener("pointermove", function (e) {
+    if (e.pointerType !== "mouse") return;
+    var t = e.target.closest && e.target.closest("[data-tip]");
+    if (t) showTip(t, e.clientX, e.clientY); else hideTip();
+  });
+  document.addEventListener("pointerdown", function (e) {
+    if (e.pointerType === "mouse") return;
+    var t = e.target.closest && e.target.closest("[data-tip]");
+    if (t) { var r = t.getBoundingClientRect(); showTip(t, r.left, r.bottom - 14); clearTimeout(tipTimer); tipTimer = setTimeout(hideTip, 2200); }
+  });
+  document.addEventListener("focusin", function (e) { var t = e.target.closest && e.target.closest("[data-tip]"); if (t) { var r = t.getBoundingClientRect(); showTip(t, r.left, r.bottom - 14); } });
+  document.addEventListener("focusout", hideTip);
+  document.addEventListener("scroll", hideTip, true);
+
+  /* ---------- Eventos ---------- */
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-clearall]"); if (t) { clearAll(); return; }
+    t = e.target.closest("[data-clear]");
+    if (t) { var k = t.getAttribute("data-clear"); if (k === "q") { st.q = ""; $("#q").value = ""; } else st[k] = null; st.lim = 12; render(); return; }
+    var hn = e.target.closest("[data-hn]");
+    if (hn) {
+      var tec = hn.getAttribute("data-tec"), n = hn.getAttribute("data-hn");
+      if (st.tec === tec && st.norma === n) { st.tec = null; st.norma = null; } else { st.tec = tec; st.norma = n; st.cap = null; }
+      st.lim = 12; render(); return;
+    }
+    t = e.target.closest("[data-kw]"); if (t) { toggle("kw", t.getAttribute("data-kw")); return; }
+    t = e.target.closest("[data-tec]"); if (t) { toggle("tec", t.getAttribute("data-tec")); return; }
+    t = e.target.closest("[data-rie]"); if (t) { toggle("rie", t.getAttribute("data-rie")); return; }
+    t = e.target.closest("[data-cap]"); if (t) { toggle("cap", t.getAttribute("data-cap")); return; }
+    t = e.target.closest("[data-norma]"); if (t) { toggle("norma", t.getAttribute("data-norma")); return; }
+  });
+  $("#q").addEventListener("input", function (e) { st.q = e.target.value; st.lim = 12; render(); });
+  $("#more").addEventListener("click", function () { st.lim += 12; render(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "/" && document.activeElement !== $("#q")) { e.preventDefault(); $("#q").focus(); $("#q").select(); }
+    else if (e.key === "Escape") { clearAll(); }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+{
+  "norma": {
+    "id": "90003",
+    "nombre": "ISO/IEC 90003:2018",
+    "desc": "Ingeniería de software — Aplicación de ISO 9001 al software"
+  },
+  "keywords": [
+    "Ciclo de vida del software",
+    "Gestión de configuración",
+    "Control de versiones",
+    "Pruebas de software",
+    "Verificación y validación",
+    "Software de terceros",
+    "Mantenimiento de software",
+    "Métricas de software"
+  ],
+  "fichas": [
+    {
+      "id": "90003-8.1",
+      "n": "90003",
+      "num": "Guía a 8.1",
+      "t": "Planificación del ciclo de vida del software",
+      "o": "Definir un modelo de ciclo de vida (cascada, iterativo, ágil) con actividades, entregables y controles de calidad adaptados al proyecto.",
+      "e": [
+        "Plan de desarrollo / proyecto de software",
+        "Modelo de ciclo de vida documentado",
+        "Backlog, cronograma o definición de \"hecho\""
+      ],
+      "p": "Revisión del plan y walkthrough de un proyecto o sprint verificando que se ejecutaron las actividades y controles previstos.",
+      "r": "Desarrollo caótico, retrasos y entregables incompletos.",
+      "k": [
+        "Ciclo de vida del software"
+      ],
+      "s": "sdlc scrum ágil agile cascada sprint plan de proyecto"
+    },
+    {
+      "id": "90003-8.2",
+      "n": "90003",
+      "num": "Guía a 8.2 / 8.3.3",
+      "t": "Requisitos del software",
+      "o": "Asegurar requisitos funcionales y no funcionales claros, aprobados por el cliente y trazables hasta diseño, código y pruebas.",
+      "e": [
+        "Especificación de requisitos (SRS) o historias de usuario con criterios de aceptación",
+        "Requisitos no funcionales (seguridad, rendimiento)",
+        "Matriz de trazabilidad de requisitos"
+      ],
+      "p": "Muestrear requisitos y rastrearlos hasta diseño, código y casos de prueba en la matriz de trazabilidad.",
+      "r": "Software que no satisface al cliente; requisitos ambiguos que generan retrabajo.",
+      "k": [
+        "Requisitos del cliente",
+        "Ciclo de vida del software",
+        "Trazabilidad"
+      ],
+      "s": "srs historias de usuario requerimientos no funcionales criterios de aceptación"
+    },
+    {
+      "id": "90003-8.3.4",
+      "n": "90003",
+      "num": "Guía a 8.3.4",
+      "t": "Verificación y validación del software",
+      "o": "Asegurar que el software cumple las especificaciones (verificación) y satisface el uso previsto por el cliente (validación).",
+      "e": [
+        "Registros de revisión de código por pares",
+        "Revisiones técnicas de diseño",
+        "Actas de pruebas de aceptación de usuario (UAT) firmadas"
+      ],
+      "p": "Inspección de evidencias de revisión por pares y actas UAT sobre una muestra de entregas.",
+      "r": "Defectos de diseño detectados en producción por el cliente.",
+      "k": [
+        "Verificación y validación",
+        "Diseño y desarrollo",
+        "Pruebas de software"
+      ],
+      "s": "uat code review revisión de código pares aceptación"
+    },
+    {
+      "id": "90003-pruebas",
+      "n": "90003",
+      "num": "Guía a 8.3.4 / 8.6",
+      "t": "Pruebas de software",
+      "o": "Garantizar pruebas planificadas (unitarias, integración, sistema, regresión) cuyos resultados respaldan la decisión de liberar.",
+      "e": [
+        "Plan y casos de prueba",
+        "Resultados de ejecución y cobertura",
+        "Reportes del pipeline de integración continua (CI)"
+      ],
+      "p": "Re-ejecutar una muestra de casos de prueba en el ambiente de pruebas (CAATs) y comparar con los resultados reportados.",
+      "r": "Liberación de software con defectos críticos.",
+      "k": [
+        "Pruebas de software"
+      ],
+      "s": "testing qa casos de prueba regresión unitarias integración cobertura ci"
+    },
+    {
+      "id": "90003-8.5.2",
+      "n": "90003",
+      "num": "Guía a 8.5.2",
+      "t": "Gestión de la configuración",
+      "o": "Identificar, controlar y registrar el estado de los elementos de configuración (código, documentos, librerías, entornos) y sus líneas base.",
+      "e": [
+        "Plan de gestión de configuración",
+        "Lista de elementos de configuración (CI)",
+        "Líneas base aprobadas",
+        "Informes de auditoría de configuración"
+      ],
+      "p": "Auditoría de configuración: comparar la versión desplegada en producción contra la línea base aprobada.",
+      "r": "Despliegue de versiones incorrectas; imposibilidad de reconstruir una versión entregada.",
+      "k": [
+        "Gestión de configuración",
+        "Trazabilidad"
+      ],
+      "s": "scm línea base baseline elementos de configuración"
+    },
+    {
+      "id": "90003-7.5.3",
+      "n": "90003",
+      "num": "Guía a 7.5.3 / 8.5.6",
+      "t": "Control de versiones y de cambios en el código",
+      "o": "Asegurar que todo cambio de código está versionado, revisado, autorizado y asociado a una solicitud de cambio.",
+      "e": [
+        "Repositorio (Git) con historial completo",
+        "Política de ramas y pull requests aprobados",
+        "Permisos de escritura restringidos a la rama principal",
+        "Solicitudes de cambio (RFC)"
+      ],
+      "p": "CAAT: extraer el log del repositorio y verificar que cada commit en la rama principal tiene revisión aprobada y ticket asociado.",
+      "r": "Cambios no autorizados o código malicioso en producción.",
+      "k": [
+        "Control de versiones",
+        "Planificación de cambios"
+      ],
+      "s": "git github gitlab commit pull request rama branch merge rfc"
+    },
+    {
+      "id": "90003-8.4",
+      "n": "90003",
+      "num": "Guía a 8.4",
+      "t": "Software de terceros, componentes y desarrollo subcontratado",
+      "o": "Controlar software comercial (COTS), componentes open source, librerías y desarrollos tercerizados incorporados al producto.",
+      "e": [
+        "Inventario de componentes (SBOM)",
+        "Registro de licencias",
+        "Evaluación de proveedores de desarrollo",
+        "Pruebas de aceptación de componentes"
+      ],
+      "p": "Comparar el SBOM con las dependencias reales del build mediante herramienta de análisis de composición (SCA).",
+      "r": "Vulnerabilidades heredadas e incumplimiento de licencias.",
+      "k": [
+        "Software de terceros",
+        "Proveedores externos"
+      ],
+      "s": "cots open source código abierto librerías dependencias sbom licencias subcontratación"
+    },
+    {
+      "id": "90003-8.6",
+      "n": "90003",
+      "num": "Guía a 8.6",
+      "t": "Liberación del software (release)",
+      "o": "Asegurar que el paso a producción ocurre solo con pruebas superadas, aprobación formal y plan de reversión.",
+      "e": [
+        "Notas de versión (release notes)",
+        "Checklist de release",
+        "Aprobación del paso a producción (CAB)",
+        "Plan de rollback"
+      ],
+      "p": "Muestrear despliegues y verificar aprobación previa, pruebas superadas y separación de ambientes.",
+      "r": "Caídas en producción sin capacidad de revertir.",
+      "k": [
+        "Liberación",
+        "Control de versiones"
+      ],
+      "s": "release despliegue deploy paso a producción rollback cab"
+    },
+    {
+      "id": "90003-8.7",
+      "n": "90003",
+      "num": "Guía a 8.7 / 10.2",
+      "t": "Gestión de defectos del software",
+      "o": "Asegurar que los defectos se registran, clasifican por severidad, corrigen y verifican con pruebas de regresión.",
+      "e": [
+        "Herramienta de incidencias (p. ej. Jira) con severidad y estado",
+        "Análisis de causa raíz de defectos críticos",
+        "Evidencia de prueba de regresión al cierre"
+      ],
+      "p": "Revisión analítica del backlog de defectos (antigüedad, severidad) y muestreo de cierres verificando la prueba de regresión.",
+      "r": "Defectos conocidos entregados al cliente sin control.",
+      "k": [
+        "Salidas no conformes",
+        "No conformidad",
+        "Pruebas de software"
+      ],
+      "s": "bug bugs errores incidencias defectos jira severidad"
+    },
+    {
+      "id": "90003-8.5.5",
+      "n": "90003",
+      "num": "Guía a 8.5.5",
+      "t": "Mantenimiento del software (actividades posteriores a la entrega)",
+      "o": "Asegurar mantenimiento correctivo, adaptativo y perfectivo controlado, con acuerdos de soporte y análisis de impacto.",
+      "e": [
+        "Plan de mantenimiento y SLA de soporte",
+        "Tickets de mantenimiento clasificados",
+        "Análisis de impacto de cada cambio"
+      ],
+      "p": "Muestrear tickets de mantenimiento: verificar cumplimiento del SLA y que el cambio pasó por gestión de configuración.",
+      "r": "Degradación y obsolescencia del software; incumplimiento de SLA.",
+      "k": [
+        "Mantenimiento de software",
+        "Gestión de configuración"
+      ],
+      "s": "soporte posventa sla correctivo adaptativo perfectivo"
+    },
+    {
+      "id": "90003-9.1",
+      "n": "90003",
+      "num": "Guía a 9.1",
+      "t": "Métricas de producto y proceso de software",
+      "o": "Garantizar que la calidad del software se mide objetivamente con métricas definidas y analizadas.",
+      "e": [
+        "Métricas definidas (densidad de defectos, cobertura, MTTR, velocidad)",
+        "Tableros de calidad (p. ej. SonarQube)",
+        "Análisis de tendencias"
+      ],
+      "p": "Re-ejecución: recalcular una métrica desde la herramienta fuente y compararla con el reporte presentado.",
+      "r": "Calidad del software sin control objetivo; decisiones sin datos.",
+      "k": [
+        "Métricas de software",
+        "Indicadores"
+      ],
+      "s": "métricas medición densidad de defectos mttr sonarqube deuda técnica"
+    },
+    {
+      "id": "90003-7.1",
+      "n": "90003",
+      "num": "Guía a 7.1.3 / 7.1.5",
+      "t": "Herramientas y entornos de desarrollo y prueba",
+      "o": "Asegurar herramientas validadas (IDE, CI/CD, automatización de pruebas) y ambientes separados de desarrollo, pruebas y producción.",
+      "e": [
+        "Inventario de herramientas y versiones",
+        "Validación de herramientas de prueba automatizada",
+        "Segregación de ambientes y de accesos"
+      ],
+      "p": "Inspección de la configuración de ambientes y del pipeline CI/CD; verificar segregación de accesos a producción.",
+      "r": "Resultados de prueba no confiables; contaminación del ambiente de producción.",
+      "k": [
+        "Infraestructura",
+        "Pruebas de software"
+      ],
+      "s": "ci cd pipeline devops ambientes entornos ide herramientas"
+    }
+  ]
+}

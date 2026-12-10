@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Dashboard Familia ISO 9000</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">Auditoría de Sistemas · Grupo 7 · Analítica del marco normativo</div>
+    <h1>Dashboard <span>Familia ISO 9000</span></h1>
+    <p class="sub">Vista analítica de las fichas de auditoría de ISO 9001, ISO 19011 e ISO/IEC 90003. Haz clic en cualquier gráfico, palabra clave o etiqueta para filtrar; pasa el cursor sobre los objetos para ver su detalle.</p>
+    <div class="meta">
+      <span><b>Corporación Universitaria Empresarial de Salamanca</b> · Ingeniería de Sistemas de Información</span>
+      <span><b>Integrantes:</b> Yenesio Restrepo, Víctor Cubillos, Jesús Guillermo Pacheco, Rodrigo Mendoza, José Luis Hincapié C.</span>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <div class="sbox">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Buscar por palabra clave, numeral (ej. 8.4), control o concepto…" aria-label="Buscar fichas de auditoría">
+      <span class="slash" aria-hidden="true">/</span>
+    </div>
+    <div class="chips" id="chips" aria-live="polite"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="kpis" id="kpis" aria-label="Indicadores clave"></section>
+
+  <section class="grid">
+    <div class="panel s4">
+      <h2>Fichas por norma</h2>
+      <p class="pd">Distribución de la base de conocimiento. Clic para filtrar por norma.</p>
+      <div class="donut-wrap" id="donut"></div>
+    </div>
+    <div class="panel s8">
+      <h2>Cobertura por capítulo / cláusula</h2>
+      <p class="pd">Número de fichas por cláusula de cada norma. Identifica dónde se concentra (o falta) cobertura.</p>
+      <div class="bars" id="caps"></div>
+    </div>
+    <div class="panel s7">
+      <h2>Técnicas de auditoría × norma</h2>
+      <p class="pd">Cuántas fichas recomiendan cada técnica. Clic en una celda, fila o columna para cruzar filtros.</p>
+      <div class="heat" id="heat"></div>
+    </div>
+    <div class="panel s5">
+      <h2>Riesgos asociados por tema</h2>
+      <p class="pd">Qué se pone en juego cuando el control falla. Una ficha puede tocar varios temas.</p>
+      <div class="bars" id="risks"></div>
+    </div>
+    <div class="panel s12">
+      <h2>Índice de palabras clave</h2>
+      <p class="pd">El tamaño indica cuántas fichas enlazan el término; se atenúan las que no tienen resultados con los filtros actuales.</p>
+      <div class="cloud" id="cloud"></div>
+    </div>
+  </section>
+
+  <div class="rhead"><h2>Fichas de auditoría</h2><span id="rcount"></span></div>
+  <div id="results"></div>
+  <button class="more" id="more" type="button" hidden>Mostrar más fichas</button>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>Herramienta exclusivamente de consulta.</b> Sin módulos transaccionales, generadores de informes ni simuladores. Numeración según ISO 9001:2015 (incl. Enmienda 1:2024), ISO 19011:2018 e ISO/IEC 90003:2018. La ISO 9001:2026 mantiene las cláusulas 4–10, pero algunos subnumerales cambiaron: verifica la edición vigente. Contenido sintetizado con fines académicos; no reproduce el texto literal de las normas.
+  </div>
+</footer>
+
+<div id="tip" role="tooltip" hidden></div>
+
+<div id="loaderr" hidden>
+  <h2>No se pudieron cargar los datos (JSON)</h2>
+  <p>El navegador bloquea la lectura de archivos locales cuando se abre <code>index.html</code> con doble clic. Ábrelo con un servidor local:</p>
+  <p><b>Visual Studio Code:</b> instala la extensión <i>Live Server</i>, clic derecho en <code>index.html</code> → <i>Open with Live Server</i>.<br>
+  <b>Alternativa:</b> en la carpeta del proyecto ejecuta <code>python -m http.server 8000</code> y abre <code>http://localhost:8000</code>.</p>
+</div>
+
+<!-- Datos: data/iso9001.json, data/iso19011.json, data/iso90003.json (se cargan desde app.js) -->
+<script src="app.js"></script>
+</body>
+</html>
+
+
